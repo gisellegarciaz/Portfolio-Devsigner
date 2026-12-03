@@ -2,9 +2,9 @@
   position: relative;
   display: flex;
   align-items: stretch;
-  /* O hero é exatamente uma tela. Tudo dentro é dimensionado pela altura que sobra */
-  height: 100vh;
-  height: 100svh;
+  /* Hero + marquee = exatamente uma tela: o marquee fica alinhado ao "chão" da viewport */
+  height: calc(100vh - var(--marquee-h));
+  height: calc(100svh - var(--marquee-h));
   min-height: 560px;
   padding-block: 72px 64px; /* em cima: espaço da nav; embaixo: dica "role para explorar" */
   overflow: clip;
@@ -44,7 +44,7 @@
   width: 100%;
   max-width: 600px;
   /* nunca mais alto que o espaço da tela (sobra espaço para a frase "creative ...") */
-  max-height: calc(100svh - 72px - 64px - 110px);
+  max-height: calc(100svh - var(--marquee-h) - 72px - 64px - 110px);
   fill: currentColor;
 }
 

@@ -1,12 +1,14 @@
 /* Faixa reta (sem inclinação), em loop horizontal */
 .marquee {
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  padding-block: 16px;
+  height: var(--marquee-h); /* mesma altura que o hero desconta */
   background: var(--accent);
   color: var(--ink);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(30px, 3.2vw, 46px);
+  font-size: var(--marquee-font);
   line-height: 1.2;
   white-space: nowrap;
 }
