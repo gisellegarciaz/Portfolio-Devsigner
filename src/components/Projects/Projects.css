@@ -15,7 +15,7 @@
 
 .projects__label {
   margin-bottom: 16px;
-  color: rgba(240, 232, 213, 0.75);
+  color: rgba(240, 238, 233, 0.75);
 }
 
 .projects__title {
@@ -36,7 +36,7 @@
   gap: 16px;
   margin: 0;
   font-size: 18px;
-  color: rgba(240, 232, 213, 0.85);
+  color: rgba(240, 238, 233, 0.85);
 }
 .projects__arrow {
   width: 80px;
@@ -57,7 +57,7 @@
   scroll-padding-inline: var(--gutter);
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--accent) rgba(240, 232, 213, 0.12);
+  scrollbar-color: var(--accent) rgba(240, 238, 233, 0.12);
   cursor: grab;
 }
 .projects__track::-webkit-scrollbar {
@@ -68,7 +68,7 @@
   border-radius: 8px;
 }
 .projects__track::-webkit-scrollbar-track {
-  background: rgba(240, 232, 213, 0.12);
+  background: rgba(240, 238, 233, 0.12);
   border-radius: 8px;
 }
 .projects__track.is-dragging {
@@ -83,16 +83,16 @@
   flex: 0 0 min(480px, 86vw);
   min-width: 0;
   padding: 16px;
-  border: 1px solid rgba(240, 232, 213, 0.2);
+  border: 1px solid rgba(240, 238, 233, 0.2);
   border-radius: 32px;
-  background: rgba(240, 232, 213, 0.05);
+  background: rgba(240, 238, 233, 0.05);
   scroll-snap-align: start;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .project:hover,
 .project:focus-within {
-  border-color: rgba(154, 165, 245, 0.6);
-  background: rgba(240, 232, 213, 0.08);
+  border-color: rgba(255, 190, 152, 0.6);
+  background: rgba(240, 238, 233, 0.08);
 }
 
 .project__thumb {
@@ -116,14 +116,14 @@
   font-size: 150px;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(240, 232, 213, 0.35);
+  -webkit-text-stroke: 2px rgba(240, 238, 233, 0.35);
 }
 .project__ph {
   position: absolute;
   left: 28px;
   bottom: 22px;
   font-size: 15px;
-  color: rgba(240, 232, 213, 0.85);
+  color: rgba(240, 238, 233, 0.85);
 }
 
 .project__body {
@@ -154,7 +154,7 @@
   margin: 10px 0 0;
   font-size: 17px;
   line-height: 1.45;
-  color: rgba(240, 232, 213, 0.85);
+  color: rgba(240, 238, 233, 0.85);
 }
 
 /* Último card */
@@ -194,13 +194,13 @@
   min-width: 0;
   padding: 12px;
   border-radius: 14px;
-  background: rgba(240, 232, 213, 0.12);
+  background: rgba(240, 238, 233, 0.12);
 }
 .kanban__head {
   display: block;
   height: 10px;
   border-radius: 6px;
-  background: rgba(240, 232, 213, 0.5);
+  background: rgba(240, 238, 233, 0.5);
 }
 .kanban__card {
   display: block;

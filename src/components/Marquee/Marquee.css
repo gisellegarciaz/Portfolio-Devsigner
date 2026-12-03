@@ -6,9 +6,9 @@
   position: relative;
   z-index: 1;
   height: var(--marquee-h); /* mesma altura que o hero desconta */
-  /* Sombra sólida 100% preenchida, sem desfoque, logo abaixo da faixa */
-  box-shadow: 0 var(--marquee-shadow) 0 var(--neon);
-  margin-bottom: var(--marquee-shadow); /* reserva o espaço da sombra para a próxima seção não cobri-la */
+  /* Sombra sólida 100% preenchida, sem desfoque, logo acima da faixa */
+  box-shadow: 0 calc(-1 * var(--marquee-shadow)) 0 var(--aqua-splash);
+  margin-top: var(--marquee-shadow); /* reserva o espaço da sombra para ela não cobrir o hero */
   background: var(--accent);
   color: var(--ink);
   font-family: var(--font-serif);

@@ -2,21 +2,30 @@
    Tokens. Para trocar a cor de destaque do site inteiro, mude só --accent.
 ------------------------------------------------------------------- */
 :root {
-  --accent: #9aa5f5;
-  --cream: #f0e8d5;
-  --cream-dark: #dcd3c0;
-  --pink: #f58ac0;
-  --neon: #d4ff3a; /* amarelo-esverdeado neon (sombra do marquee) */
+  /* Paleta: cores Pantone do ano */
+  --very-peri: #6667ab; /* 17-3938 */
+  --viva-magenta: #bb2649; /* 18-1750 */
+  --peach-fuzz: #ffbe98; /* 13-1023 */
+  --mocha-mousse: #a47864; /* 17-1230 */
+  --cloud-dancer: #f0eee9; /* 11-4201 */
+  --aqua-splash: #85ced1; /* 14-4812 */
+  --deep-purple: #241a52; /* roxo escuro do degradê, o mesmo tom do vidro da lupa */
+
+  /* Papéis (os componentes usam estes nomes) */
+  --accent: var(--peach-fuzz);
+  --cream: var(--cloud-dancer); /* textos claros */
+  --cream-dark: #d6d2ca; /* Cloud Dancer um pouco mais escuro, para texto secundário */
+  --pink: var(--viva-magenta);
   --ink: #150f26;
-  --hidden-word: #c9d0ff;
-  --emphasis: #4650c8; /* azul de ênfase no painel creme */
+  --hidden-word: var(--aqua-splash);
+  --emphasis: var(--viva-magenta); /* ênfase no painel claro */
   --rgb-r: #ff2d55;
   --rgb-g: #2dff9a;
   --rgb-b: #2d7bff;
 
-  --bg-a: #14101f;
-  --bg-b: #1c1236;
-  --bg-c: #27154f;
+  --bg-a: var(--very-peri);
+  --bg-b: #433f86;
+  --bg-c: var(--deep-purple);
   --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
 
   --maxw: 1440px;
@@ -24,7 +33,7 @@
   /* Altura fixa do marquee: o hero desconta esse valor para a faixa ficar no "chão" da primeira tela */
   --marquee-font: clamp(22px, 2.4vw, 34px);
   --marquee-h: calc(var(--marquee-font) * 1.2 + 24px);
-  --marquee-shadow: 8px; /* sombra sólida embaixo da faixa; também descontada do hero */
+  --marquee-shadow: 8px; /* sombra sólida em cima da faixa; também descontada do hero */
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;

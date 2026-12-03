@@ -254,7 +254,7 @@ export default function LensCluster() {
             <circle r="133" />
           </clipPath>
           <pattern id="lc-px" width="16" height="16" patternUnits="userSpaceOnUse">
-            <path d="M16 0H0V16" fill="none" stroke="#9AA5F5" strokeOpacity=".28" strokeWidth="1" />
+            <path d="M16 0H0V16" fill="none" stroke="#85CED1" strokeOpacity=".28" strokeWidth="1" />
           </pattern>
           <filter id="lc-b2" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2" />
@@ -349,8 +349,8 @@ export default function LensCluster() {
           <circle r="133" fill="url(#lc-glass)" />
           <g clipPath="url(#lc-clip)" aria-hidden="true">
             <rect x="-140" y="-145" width="280" height="290" fill="url(#lc-px)" />
-            <line x1="-106" y1="-145" x2="-106" y2="145" stroke="#F58AC0" strokeWidth="1" />
-            <line x1="-140" y1="31" x2="140" y2="31" stroke="#F58AC0" strokeWidth="1" />
+            <line x1="-106" y1="-145" x2="-106" y2="145" stroke="#BB2649" strokeWidth="1" />
+            <line x1="-140" y1="31" x2="140" y2="31" stroke="#BB2649" strokeWidth="1" />
 
             {/* As 6 linhas, mesmas coordenadas do cluster, ampliadas em torno do centro da lente */}
             <g ref={contentRef}>
@@ -379,12 +379,12 @@ export default function LensCluster() {
 
             {/* Retângulo de seleção, alças de canto e etiqueta de tamanho (50%) */}
             <g opacity=".5">
-              <rect x="-106" y="-49" width="212" height="80" fill="none" stroke="#9AA5F5" strokeWidth="1.5" strokeDasharray="6 4" />
-              <rect x="-110" y="-53" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="102" y="-53" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="-110" y="27" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="102" y="27" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="-40" y="93" width="80" height="16" rx="8" fill="#9AA5F5" />
+              <rect x="-106" y="-49" width="212" height="80" fill="none" stroke="#85CED1" strokeWidth="1.5" strokeDasharray="6 4" />
+              <rect x="-110" y="-53" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="102" y="-53" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="-110" y="27" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="102" y="27" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="-40" y="93" width="80" height="16" rx="8" fill="#85CED1" />
               <text className="lc-tag" x="0" y="105" textAnchor="middle">
                 212 × 80
               </text>
