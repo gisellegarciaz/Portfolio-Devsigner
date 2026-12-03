@@ -3,22 +3,25 @@
   display: flex;
   align-items: center;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
   height: var(--marquee-h); /* mesma altura que o hero desconta */
+  /* Sombra sólida 100% preenchida, sem desfoque, logo abaixo da faixa */
+  box-shadow: 0 var(--marquee-shadow) 0 var(--neon);
+  margin-bottom: var(--marquee-shadow); /* reserva o espaço da sombra para a próxima seção não cobri-la */
   background: var(--accent);
   color: var(--ink);
   font-family: var(--font-serif);
   font-style: italic;
   font-size: var(--marquee-font);
   line-height: 1.2;
-  /* Sombra sólida (sem desfoque) na cor de acento rosa, proporcional ao tamanho da fonte */
-  text-shadow: 0.08em 0.08em 0 var(--pink);
   white-space: nowrap;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 40s linear infinite;
+  animation: marquee-scroll 55s linear infinite; /* ~25% mais lento que antes */
 }
 
 .marquee__half {

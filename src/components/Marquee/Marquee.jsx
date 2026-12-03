@@ -1,6 +1,6 @@
 import './Marquee.css';
 
-const LINE = 'i design and i code and you should scroll down / ';
+const LINE = 'i design and i code  /  you scroll down and enjoy  /  ';
 
 // Duas metades idênticas: a animação anda 50% e recomeça sem pular
 function Half() {

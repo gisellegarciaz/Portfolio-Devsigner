@@ -3,10 +3,10 @@
   display: flex;
   align-items: stretch;
   /* Hero + marquee = exatamente uma tela: o marquee fica alinhado ao "chão" da viewport */
-  height: calc(100vh - var(--marquee-h));
-  height: calc(100svh - var(--marquee-h));
+  height: calc(100vh - var(--marquee-h) - var(--marquee-shadow));
+  height: calc(100svh - var(--marquee-h) - var(--marquee-shadow));
   min-height: 560px;
-  padding-block: 72px 64px; /* em cima: espaço da nav; embaixo: dica "role para explorar" */
+  padding-block: 72px 64px; /* em cima: espaço da nav; embaixo: respiro antes do marquee */
   overflow: clip;
   background-image: radial-gradient(60% 55% at 76% 40%, rgba(154, 165, 245, 0.16), transparent 70%),
     linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
@@ -44,7 +44,7 @@
   width: 100%;
   max-width: 600px;
   /* nunca mais alto que o espaço da tela (sobra espaço para a frase "creative ...") */
-  max-height: calc(100svh - var(--marquee-h) - 72px - 64px - 110px);
+  max-height: calc(100svh - var(--marquee-h) - var(--marquee-shadow) - 72px - 64px - 110px);
   fill: currentColor;
 }
 
@@ -73,24 +73,6 @@
   height: 88px;
 }
 
-.hero__scroll {
-  position: absolute;
-  left: var(--pad);
-  bottom: -54px;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  font-size: 15px;
-  color: rgba(240, 232, 213, 0.8);
-}
-.hero__scroll:hover {
-  color: var(--cream);
-}
-.hero__scroll svg {
-  width: 22px;
-  height: 22px;
-}
 
 @media (max-width: 760px) {
   .hero {
@@ -115,8 +97,5 @@
   }
   .hero__deco {
     display: none; /* a caneta decorativa encostaria no lettering */
-  }
-  .hero__scroll {
-    bottom: -50px;
   }
 }

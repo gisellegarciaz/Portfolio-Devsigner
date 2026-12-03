@@ -30,20 +30,6 @@ export default function Hero() {
 
         {/* Decoração: uma ponta de caneta em baixa opacidade */}
         <PenIcon className="hero__deco hero__deco--pen-pink" />
-
-        <a className="hero__scroll" href="#experiencia">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="M12 4v16M5 13l7 7 7-7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          role para explorar
-        </a>
       </div>
     </section>
   );

@@ -6,6 +6,7 @@
   --cream: #f0e8d5;
   --cream-dark: #dcd3c0;
   --pink: #f58ac0;
+  --neon: #d4ff3a; /* amarelo-esverdeado neon (sombra do marquee) */
   --ink: #150f26;
   --hidden-word: #c9d0ff;
   --emphasis: #4650c8; /* azul de ênfase no painel creme */
@@ -23,6 +24,7 @@
   /* Altura fixa do marquee: o hero desconta esse valor para a faixa ficar no "chão" da primeira tela */
   --marquee-font: clamp(22px, 2.4vw, 34px);
   --marquee-h: calc(var(--marquee-font) * 1.2 + 24px);
+  --marquee-shadow: 8px; /* sombra sólida embaixo da faixa; também descontada do hero */
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
