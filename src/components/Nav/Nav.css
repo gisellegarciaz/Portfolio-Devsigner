@@ -1,0 +1,56 @@
+.nav {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+
+.nav__pill {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid rgba(240, 232, 213, 0.22);
+  border-radius: 999px;
+  background: rgba(21, 15, 38, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.nav__pill::-webkit-scrollbar {
+  display: none;
+}
+
+.nav__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 clamp(12px, 1.5vw, 20px);
+  border-radius: 999px;
+  font-size: 14px;
+  color: rgba(240, 232, 213, 0.78);
+  white-space: nowrap;
+}
+.nav__link:hover,
+.nav__link[aria-current] {
+  color: var(--cream);
+  background: rgba(240, 232, 213, 0.12);
+}
+
+/* "contato" é sempre preenchido com a cor de destaque */
+.nav__link--cta,
+.nav__link--cta:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+.nav__link--cta:hover {
+  filter: brightness(1.08);
+}

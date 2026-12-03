@@ -1,0 +1,169 @@
+/* ------------------------------------------------------------------
+   Tokens. Para trocar a cor de destaque do site inteiro, mude só --accent.
+------------------------------------------------------------------- */
+:root {
+  --accent: #9aa5f5;
+  --cream: #f0e8d5;
+  --cream-dark: #dcd3c0;
+  --pink: #f58ac0;
+  --ink: #150f26;
+  --hidden-word: #c9d0ff;
+  --emphasis: #4650c8; /* azul de ênfase no painel creme */
+  --rgb-r: #ff2d55;
+  --rgb-g: #2dff9a;
+  --rgb-b: #2d7bff;
+
+  --bg-a: #14101f;
+  --bg-b: #1c1236;
+  --bg-c: #27154f;
+  --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
+
+  --maxw: 1440px;
+  --pad: clamp(20px, 5.6vw, 80px); /* padding lateral: 80px no desktop */
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  /* Deseo é carregada por src/lib/loadDeseo.js se o arquivo existir; senão cai na Playball. */
+  --font-contact: 'Deseo', 'Playball', cursive;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-a);
+  background-image: var(--page-gradient);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Granulado: ruído fractal dessaturado por cima de tudo, sem interferir nos cliques */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+/* Foco visível: 2px na cor de destaque (tinta onde o fundo é claro) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.on-accent :focus-visible,
+.on-cream :focus-visible {
+  outline-color: var(--ink);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--cream);
+}
+
+/* Botões pílula (CV e envio) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 32px;
+  height: 60px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn:disabled {
+  cursor: progress;
+  filter: none;
+  opacity: 0.75;
+}
+.btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}

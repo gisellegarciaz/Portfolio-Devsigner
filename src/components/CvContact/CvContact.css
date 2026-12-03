@@ -1,0 +1,205 @@
+.cvcontact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-inline: 24px;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(28px, 4.4vw, 64px);
+  border-radius: clamp(28px, 3.4vw, 48px);
+  scroll-margin-top: 24px;
+}
+.panel__label {
+  margin-bottom: 16px;
+}
+.panel__title {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- CV ---------- */
+.panel--cv {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--accent);
+  color: var(--ink);
+}
+.panel--cv .panel__label {
+  margin: 0;
+  color: rgba(21, 15, 38, 0.8);
+}
+.panel__title--cv {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5.3vw, 76px);
+}
+.panel__text {
+  max-width: 420px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: auto;
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--cream);
+}
+.btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.doc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 200px;
+  height: 260px;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--cream);
+}
+.doc__line {
+  display: block;
+  height: 8px;
+  border-radius: 6px;
+  background: rgba(21, 15, 38, 0.35);
+}
+.doc__line--title {
+  height: 14px;
+  background: var(--ink);
+}
+.doc__line--gap {
+  margin-top: 12px;
+}
+
+/* ---------- Contato ---------- */
+.panel--contact {
+  flex: 1 1 560px;
+  border: 1px solid rgba(240, 232, 213, 0.22);
+  background: rgba(240, 232, 213, 0.05);
+}
+.panel--contact .panel__label {
+  color: rgba(240, 232, 213, 0.8);
+}
+.panel__title--contact {
+  margin-bottom: 40px;
+  font-family: var(--font-contact);
+  font-size: clamp(48px, 6.4vw, 92px);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  font-size: 15px;
+  color: rgba(240, 232, 213, 0.9);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(240, 232, 213, 0.5);
+  border-radius: 16px;
+  background: rgba(21, 15, 38, 0.5);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+.field input {
+  height: 56px;
+  padding: 0 20px;
+}
+.field textarea {
+  min-height: 140px;
+  padding: 16px 20px;
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(240, 232, 213, 0.62);
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.field [aria-invalid='true'] {
+  border-color: var(--pink);
+}
+.field__error {
+  margin: 0;
+  font-size: 15px;
+  color: #ffb3d6; /* rosa claro: passa 4.5:1 no fundo escuro */
+}
+
+/* Honeypot fora da tela */
+.form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.form__status {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.form__status--success {
+  color: #b6ffdf;
+}
+.form__status--error {
+  color: #ffb3d6;
+}
+
+.direct {
+  margin: 40px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(240, 232, 213, 0.85);
+}
+.direct__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.direct__link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .cvcontact {
+    padding-inline: 12px;
+  }
+  .btn {
+    padding: 0 24px;
+  }
+}

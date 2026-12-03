@@ -1,0 +1,97 @@
+.lc-wrap {
+  position: relative;
+  /* Ocupa a altura disponível do hero; a largura segue a proporção do desenho (680 × 840) */
+  height: 100%;
+  max-height: 840px;
+  aspect-ratio: 680 / 840;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.lc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* o cabo da lupa pode passar da borda do cluster */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Palavras */
+.lc-ux {
+  font-family: var(--font-serif);
+  font-size: 170px;
+  fill: var(--cream);
+}
+.lc-front {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 104px;
+  fill: var(--cream);
+}
+.lc-graphic {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 96px;
+  fill: var(--cream-dark);
+}
+.lc-hidden {
+  font-family: var(--font-serif);
+  font-style: italic;
+  fill: var(--hidden-word);
+}
+/* Franjas RGB das palavras escondidas: cópias a ±3px em screen */
+.lc-fringe {
+  mix-blend-mode: screen;
+  fill-opacity: 0.6;
+}
+.lc-fringe--r {
+  fill: var(--rgb-r);
+}
+.lc-fringe--b {
+  fill: var(--rgb-b);
+}
+
+.lc-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--accent);
+}
+.lc-tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+/* Dica */
+.lc-hint text {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  fill: var(--accent);
+}
+.lc-hint {
+  transition: opacity 0.4s ease;
+}
+.lc-hint.is-hidden {
+  opacity: 0;
+}
+
+/* A lupa */
+.lc-lens {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.lc-lens.is-dragging {
+  cursor: grabbing;
+}
+.lc-focus {
+  stroke: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.lc-lens:focus-visible .lc-focus {
+  opacity: 1;
+}

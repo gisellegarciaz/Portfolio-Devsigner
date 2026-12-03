@@ -1,0 +1,35 @@
+/* Faixa reta (sem inclinação), em loop horizontal */
+.marquee {
+  overflow: hidden;
+  padding-block: 16px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.marquee__half {
+  flex: none;
+  white-space: pre;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
