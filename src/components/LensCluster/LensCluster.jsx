@@ -13,31 +13,35 @@ import './LensCluster.css';
 */
 
 const MAG = 1.15;
-const START = { x: 560, y: 266 }; // posição inicial: revela "prototyping"
+const START = { x: 620, y: 256 }; // posição inicial: revela "prototyping"
 // A lupa (anel de ~167 de raio) fica dentro da área do cluster.
-const LIMITS = { minX: 60, maxX: 960, minY: 100, maxY: 680 };
+const LIMITS = { minX: 60, maxX: 960, minY: 90, maxY: 740 };
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
-  { key: 'prototyping', x: 420, y: 290, size: 80, code: '<span class="ui">', guess: { x: 590, y: 266 } },
-  { key: 'research', x: 40, y: 290, size: 80, code: 'const insights = []', guess: { x: 160, y: 266 } },
-  { key: 'backend', x: 40, y: 545, size: 84, code: 'GET /api/tasks', guess: { x: 165, y: 521 } },
-  { key: 'salesforce', x: 600, y: 545, size: 80, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 770, y: 521 } },
-  { key: 'key visuals', x: 560, y: 120, size: 80, code: '// art direction', guess: { x: 740, y: 96 } },
-  { key: 'motion', x: 640, y: 740, size: 84, code: '// after effects', guess: { x: 760, y: 716 } },
+  { key: 'key visuals', x: 560, y: 110, size: 76, code: '// art direction', guess: { x: 735, y: 88 } },
+  { key: 'research', x: 30, y: 280, size: 76, code: 'const insights = []', guess: { x: 145, y: 258 } },
+  { key: 'prototyping', x: 470, y: 280, size: 76, code: '<span class="ui">', guess: { x: 630, y: 258 } },
+  { key: 'backend', x: 30, y: 490, size: 76, code: 'GET /api/tasks', guess: { x: 145, y: 468 } },
+  { key: 'salesforce', x: 610, y: 490, size: 76, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 775, y: 468 } },
+  { key: 'accessibility', x: 670, y: 600, size: 76, code: 'aria-live="polite"', guess: { x: 835, y: 578 } },
+  { key: 'design systems', x: 20, y: 770, size: 76, code: 'tokens.color.accent', guess: { x: 235, y: 748 } },
 ];
 
 function VisibleWords() {
   return (
     <>
-      <text className="lc-ux" x="20" y="180">
+      <text className="lc-ux" x="20" y="175">
         UX/UI
       </text>
-      <text className="lc-front" x="330" y="445">
+      <text className="lc-front" x="330" y="395">
         frontend
       </text>
-      <text className="lc-graphic" x="120" y="670">
+      <text className="lc-graphic" x="40" y="600">
         graphic
+      </text>
+      <text className="lc-motion" x="600" y="780">
+        motion
       </text>
     </>
   );
@@ -247,7 +251,7 @@ export default function LensCluster() {
         className="lc"
         viewBox="0 -40 1040 840"
         role="group"
-        aria-label={`Habilidades: UX/UI, frontend e graphic. Use a lupa para revelar ${HIDDEN.map((w) => w.key).join(', ')}.`}
+        aria-label={`Habilidades: UX/UI, frontend, graphic e motion. Use a lupa para revelar ${HIDDEN.map((w) => w.key).join(', ')}.`}
       >
         <defs>
           <clipPath id="lc-clip">
@@ -316,7 +320,7 @@ export default function LensCluster() {
         <VisibleWords />
 
         {/* Dica "arraste a lupa" com seta tracejada apontando para o cabo */}
-        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true" transform="translate(280 60)">
+        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true" transform="translate(340 50)">
           <path d="M478 540C470 517 490 497 500 478" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
           <path d="M490 488L501 471L511 489" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           <text x="440" y="570">arraste a lupa</text>

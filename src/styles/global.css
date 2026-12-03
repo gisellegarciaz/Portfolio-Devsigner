@@ -6,7 +6,7 @@
   --very-peri: #6667ab; /* 17-3938 */
   --viva-magenta: #bb2649; /* 18-1750 */
   --peach-fuzz: #ffbe98; /* 13-1023 */
-  --mocha-mousse: #a47864; /* 17-1230 */
+  --lavender: #afa4ce; /* 15-3817 */
   --cloud-dancer: #f0eee9; /* 11-4201 */
   --aqua-splash: #85ced1; /* 14-4812 */
   --deep-purple: #241a52; /* roxo escuro do degradê, o mesmo tom do vidro da lupa */
@@ -37,6 +37,7 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Gravitas One', Georgia, serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
   /* Deseo é carregada por src/lib/loadDeseo.js se o arquivo existir; senão cai na Playball. */
   --font-contact: 'Deseo', 'Playball', cursive;

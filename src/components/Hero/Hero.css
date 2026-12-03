@@ -78,19 +78,6 @@
   white-space: nowrap;
 }
 
-/* Decoração em baixa opacidade */
-.hero__deco {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.45;
-}
-.hero__deco--pen-pink {
-  color: var(--pink);
-  top: 0;
-  right: 48px;
-  width: 88px;
-  height: 88px;
-}
 
 
 @media (max-width: 760px) {
@@ -113,8 +100,5 @@
   .hero__lettering svg {
     max-width: 100%;
     max-height: 24svh;
-  }
-  .hero__deco {
-    display: none; /* a caneta decorativa encostaria no lettering */
   }
 }

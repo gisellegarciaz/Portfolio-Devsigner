@@ -3,7 +3,6 @@ import letteringRaw from '../../assets/giselle-lettering.svg?raw';
 import { prepareLettering } from '../../lib/lettering.js';
 import LensCluster from '../LensCluster/LensCluster.jsx';
 import RoleTypewriter from '../RoleTypewriter/RoleTypewriter.jsx';
-import PenIcon from './PenIcon.jsx';
 import './Hero.css';
 
 // Palavras que se alternam depois de "creative". Edite aqui.
@@ -27,9 +26,6 @@ export default function Hero() {
         <div className="hero__right">
           <LensCluster />
         </div>
-
-        {/* Decoração: uma ponta de caneta em baixa opacidade */}
-        <PenIcon className="hero__deco hero__deco--pen-pink" />
       </div>
     </section>
   );

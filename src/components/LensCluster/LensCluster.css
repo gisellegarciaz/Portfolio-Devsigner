@@ -28,10 +28,15 @@
   fill: var(--cream);
 }
 .lc-graphic {
-  font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: 120px;
-  fill: var(--cream-dark);
+  font-family: var(--font-display);
+  font-size: 104px;
+  fill: var(--cream);
+}
+.lc-motion {
+  font-family: var(--font-serif); /* mesma fonte do marquee */
+  font-style: italic;
+  font-size: 150px;
+  fill: var(--lavender);
 }
 .lc-hidden {
   font-family: var(--font-serif);
