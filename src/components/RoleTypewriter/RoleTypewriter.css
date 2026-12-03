@@ -1,0 +1,30 @@
+.role-typewriter {
+  white-space: nowrap;
+}
+
+.role-typewriter__caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: role-typewriter-blink 1s steps(1) infinite;
+}
+
+/* cursor fixo enquanto apaga/digita */
+.role-typewriter[data-busy] .role-typewriter__caret {
+  animation: none;
+}
+
+@keyframes role-typewriter-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-typewriter__caret {
+    animation: none;
+  }
+}

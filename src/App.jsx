@@ -1,0 +1,26 @@
+import Nav from './components/Nav/Nav.jsx';
+import Hero from './components/Hero/Hero.jsx';
+import Marquee from './components/Marquee/Marquee.jsx';
+import Experience from './components/Experience/Experience.jsx';
+import Projects from './components/Projects/Projects.jsx';
+import CvContact from './components/CvContact/CvContact.jsx';
+import Footer from './components/Footer/Footer.jsx';
+
+export default function App() {
+  return (
+    <>
+      <a className="skip-link" href="#experiencia">
+        pular para o conteúdo
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Marquee />
+        <Experience />
+        <Projects />
+        <CvContact />
+      </main>
+      <Footer />
+    </>
+  );
+}

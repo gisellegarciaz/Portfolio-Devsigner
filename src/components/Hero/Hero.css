@@ -1,0 +1,122 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  /* O hero é exatamente uma tela. Tudo dentro é dimensionado pela altura que sobra */
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  padding-block: 72px 64px; /* em cima: espaço da nav; embaixo: dica "role para explorar" */
+  overflow: clip;
+  background-image: radial-gradient(60% 55% at 76% 40%, rgba(154, 165, 245, 0.16), transparent 70%),
+    linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
+}
+
+.hero__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 32px 64px;
+  width: 100%;
+  min-height: 0;
+}
+
+.hero__left,
+.hero__right {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+}
+.hero__right {
+  align-self: stretch; /* a lupa usa toda a altura do container */
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero__title {
+  margin: 0;
+  color: var(--cream);
+}
+.hero__lettering svg {
+  display: block;
+  aspect-ratio: 1042 / 772;
+  width: 100%;
+  max-width: 600px;
+  /* nunca mais alto que o espaço da tela (sobra espaço para a frase "creative ...") */
+  max-height: calc(100svh - 72px - 64px - 110px);
+  fill: currentColor;
+}
+
+.hero__role {
+  margin: 12px 0 0 4.5%;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Decoração em baixa opacidade */
+.hero__deco {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.hero__deco--pen-pink {
+  color: var(--pink);
+  top: 0;
+  right: 48px;
+  width: 88px;
+  height: 88px;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: var(--pad);
+  bottom: -54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 15px;
+  color: rgba(240, 232, 213, 0.8);
+}
+.hero__scroll:hover {
+  color: var(--cream);
+}
+.hero__scroll svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-block: 68px 56px;
+  }
+  /* Celular: lettering em cima, lupa ocupando o resto da tela */
+  .hero__container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero__left {
+    flex: 0 0 auto;
+  }
+  .hero__right {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .hero__lettering svg {
+    max-width: 100%;
+    max-height: 24svh;
+  }
+  .hero__deco {
+    display: none; /* a caneta decorativa encostaria no lettering */
+  }
+  .hero__scroll {
+    bottom: -50px;
+  }
+}
