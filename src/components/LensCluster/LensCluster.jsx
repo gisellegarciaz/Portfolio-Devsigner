@@ -2,37 +2,41 @@ import { useEffect, useRef, useState } from 'react';
 import './LensCluster.css';
 
 /*
-  Cluster de palavras + lupa, tudo em um único SVG (viewBox "0 -60 680 760").
+  Cluster de palavras + lupa, tudo em um único SVG (viewBox "0 -40 1040 840", mais largo
+  que alto: no desktop ele ocupa ~65% da largura do hero).
   - Camada de baixo: as 3 palavras visíveis.
   - A lupa é um grupo desenhado em torno de (0, 0) e movido com translate(x, y).
   - Dentro do vidro (recortado em círculo) está uma segunda camada com as MESMAS coordenadas
-    do cluster: as 6 palavras, ampliadas 1.15× em torno do centro da lente. Para isso o grupo
+    do cluster: as 3 visíveis + as escondidas, ampliadas 1.15× em torno do centro da lente. Para isso o grupo
     de conteúdo recebe scale(1.15) translate(-x, -y) a cada movimento.
   Mover a lupa só atualiza dois atributos `transform`, sem re-render do React.
 */
 
 const MAG = 1.15;
-const START = { x: 280, y: 226 }; // posição inicial: revela "prototyping"
-// A lupa (anel de ~167 de raio) fica dentro da área do hero: de cima até "motion" embaixo.
-const LIMITS = { minX: 40, maxX: 600, minY: 100, maxY: 620 };
+const START = { x: 560, y: 266 }; // posição inicial: revela "prototyping"
+// A lupa (anel de ~167 de raio) fica dentro da área do cluster.
+const LIMITS = { minX: 60, maxX: 960, minY: 100, maxY: 680 };
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
-  { key: 'prototyping', x: 124, y: 245, size: 80, code: '<span class="ui">', guess: { x: 300, y: 222 } },
-  { key: 'backend', x: 230, y: 440, size: 84, code: 'GET /api/tasks', guess: { x: 355, y: 416 } },
-  { key: 'motion', x: 170, y: 635, size: 84, code: '// after effects', guess: { x: 278, y: 611 } },
+  { key: 'prototyping', x: 420, y: 290, size: 80, code: '<span class="ui">', guess: { x: 590, y: 266 } },
+  { key: 'research', x: 40, y: 290, size: 80, code: 'const insights = []', guess: { x: 160, y: 266 } },
+  { key: 'backend', x: 40, y: 545, size: 84, code: 'GET /api/tasks', guess: { x: 165, y: 521 } },
+  { key: 'salesforce', x: 600, y: 545, size: 80, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 770, y: 521 } },
+  { key: 'key visuals', x: 560, y: 120, size: 80, code: '// art direction', guess: { x: 740, y: 96 } },
+  { key: 'motion', x: 640, y: 740, size: 84, code: '// after effects', guess: { x: 760, y: 716 } },
 ];
 
 function VisibleWords() {
   return (
     <>
-      <text className="lc-ux" x="30" y="150">
+      <text className="lc-ux" x="20" y="180">
         UX/UI
       </text>
-      <text className="lc-front" x="120" y="345">
+      <text className="lc-front" x="330" y="445">
         frontend
       </text>
-      <text className="lc-graphic" x="30" y="540">
+      <text className="lc-graphic" x="120" y="670">
         graphic
       </text>
     </>
@@ -241,9 +245,9 @@ export default function LensCluster() {
       <svg
         ref={svgRef}
         className="lc"
-        viewBox="0 -40 680 840"
+        viewBox="0 -40 1040 840"
         role="group"
-        aria-label="Habilidades: UX/UI, frontend e graphic. Use a lupa para revelar prototyping, backend e motion."
+        aria-label={`Habilidades: UX/UI, frontend e graphic. Use a lupa para revelar ${HIDDEN.map((w) => w.key).join(', ')}.`}
       >
         <defs>
           <clipPath id="lc-clip">
@@ -312,7 +316,7 @@ export default function LensCluster() {
         <VisibleWords />
 
         {/* Dica "arraste a lupa" com seta tracejada apontando para o cabo */}
-        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true">
+        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true" transform="translate(280 60)">
           <path d="M478 540C470 517 490 497 500 478" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
           <path d="M490 488L501 471L511 489" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           <text x="440" y="570">arraste a lupa</text>

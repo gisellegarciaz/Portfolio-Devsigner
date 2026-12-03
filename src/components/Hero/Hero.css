@@ -23,9 +23,15 @@
 
 .hero__left,
 .hero__right {
-  flex: 1 1 0;
   min-width: 0;
   position: relative;
+}
+/* Desktop: nome em 35% da largura, área "detetive" (lupa) com o resto (~65%) */
+.hero__left {
+  flex: 0 0 35%;
+}
+.hero__right {
+  flex: 1 1 0;
 }
 .hero__right {
   align-self: stretch; /* a lupa usa toda a altura do container */
@@ -46,6 +52,18 @@
   /* nunca mais alto que o espaço da tela (sobra espaço para a frase "creative ...") */
   max-height: calc(100svh - var(--marquee-h) - var(--marquee-shadow) - 72px - 64px - 110px);
   fill: currentColor;
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.35s ease;
+}
+/* Hover no nome: cresce 5% e fica lavanda */
+.hero__lettering svg:hover {
+  transform: scale(1.05);
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__lettering svg {
+    transition: color 0.35s ease; /* cresce sem animar */
+  }
 }
 
 .hero__role {
