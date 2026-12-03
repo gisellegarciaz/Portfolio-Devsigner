@@ -10,6 +10,8 @@
   font-style: italic;
   font-size: var(--marquee-font);
   line-height: 1.2;
+  /* Sombra sólida (sem desfoque) na cor de acento rosa, proporcional ao tamanho da fonte */
+  text-shadow: 0.08em 0.08em 0 var(--pink);
   white-space: nowrap;
 }
 
