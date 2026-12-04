@@ -28,7 +28,7 @@ import ty from '../../assets/stickers/ty.webp';
      Por trás dela, a lâmpada e o MacBook somem;
   6. piscadinha, e os ícones dos programas formam um anel girando em volta;
   7. depois que todos os ícones entram, volta para a cara normal. Passando o mouse na figura,
-     ela pisca, cresce um pouco e inclina.
+     ela pisca, cresce um pouco e inclina; nos ícones, o mesmo zoom leve com inclinação.
   Começa quando a cena entra na tela. Clicar nela repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
@@ -96,9 +96,28 @@ export default function StickerScene() {
       };
       girl.addEventListener('pointerenter', hoverIn);
       girl.addEventListener('pointerleave', hoverOut);
+
+      // hover nos ícones: o mesmo zoom leve com inclinação
+      const iconIn = (e) => {
+        if (!ready) return;
+        gsap.to(e.currentTarget, { scale: 1.18, rotation: -8, duration: reduce ? 0 : 0.35, ease: 'back.out(2)', overwrite: 'auto' });
+      };
+      const iconOut = (e) => {
+        if (!ready) return;
+        gsap.to(e.currentTarget, { scale: 1, rotation: 0, duration: reduce ? 0 : 0.35, ease: 'power2.out', overwrite: 'auto' });
+      };
+      icons.forEach((el) => {
+        el.addEventListener('pointerenter', iconIn);
+        el.addEventListener('pointerleave', iconOut);
+      });
+
       const removeHover = () => {
         girl.removeEventListener('pointerenter', hoverIn);
         girl.removeEventListener('pointerleave', hoverOut);
+        icons.forEach((el) => {
+          el.removeEventListener('pointerenter', iconIn);
+          el.removeEventListener('pointerleave', iconOut);
+        });
       };
 
       if (reduce) {
@@ -118,7 +137,7 @@ export default function StickerScene() {
         float.pause(0);
       })
         .add(showFace('g1'))
-        .set(icons, { left: '50%', top: '50%', scale: 0, autoAlpha: 0 })
+        .set(icons, { left: '50%', top: '50%', scale: 0, rotation: 0, autoAlpha: 0 })
         .set(q('.st-girl, .st-mac'), { autoAlpha: 0 })
         .set(q('.st-lamp'), { yPercent: -260, autoAlpha: 0, scale: 1, rotation: 0 })
         .set(q('.st-pointer'), { xPercent: 260, yPercent: 160, autoAlpha: 0, rotation: -18, scale: 1 })

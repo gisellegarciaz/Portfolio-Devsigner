@@ -130,9 +130,11 @@
 .st-hero {
   position: absolute;
   inset: 0;
+  pointer-events: none; /* a camada cobre o palco: deixa o mouse chegar nos ícones */
 }
 .st-girl {
   position: absolute;
+  pointer-events: auto;
   left: 25%;
   top: 12%;
   width: 50%;
