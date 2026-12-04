@@ -24,9 +24,9 @@
   --rgb-b: #2d7bff;
 
   --bg-a: var(--very-peri);
-  --bg-b: #433f86;
+  --bg-b: #45389a; /* roxo saturado entre o Very Peri e o roxo da lupa */
   --bg-c: var(--deep-purple);
-  --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
+  --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 40%, var(--bg-c) 100%);
 
   --maxw: 1440px;
   --pad: clamp(20px, 5.6vw, 80px); /* padding lateral: 80px no desktop */
