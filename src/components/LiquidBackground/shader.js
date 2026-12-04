@@ -16,6 +16,7 @@ uniform vec2 uMouse; // -0.5..0.5, suavizado no JS
 const vec3 PERI  = vec3(0.400, 0.404, 0.671); // Very Peri
 const vec3 SAT   = vec3(0.271, 0.220, 0.604); // roxo saturado do degradê
 const vec3 DEEP  = vec3(0.141, 0.102, 0.322); // roxo da lupa
+const vec3 NIGHT = vec3(0.047, 0.031, 0.110); // quase preto arroxeado
 const vec3 LAV   = vec3(0.686, 0.643, 0.808); // Lavender
 const vec3 AQUA  = vec3(0.522, 0.808, 0.820); // Aqua Splash
 const vec3 MAG   = vec3(0.733, 0.149, 0.286); // Viva Magenta
@@ -63,6 +64,11 @@ void main() {
 
   // Três "folhas" de seda sobrepostas. Cada uma tem uma borda curva que ondula devagar:
   // brilho fino na borda, luz que se apaga para dentro e sombra suave do lado de fora.
+  // Uma faixa escura (quase preta) larga, que ondula entre as folhas e dá profundidade
+  float darkEdge = 0.05 + 0.28 * sin(rp.x * 0.9 - t * 0.8 + 1.3) + 0.12 * n;
+  float dark = exp(-pow((rp.y - darkEdge) * 2.6, 2.0));
+  col = mix(col, NIGHT, dark * 0.72);
+
   vec3 sheetCol[3];
   sheetCol[0] = LAV;
   sheetCol[1] = AQUA;
@@ -79,13 +85,14 @@ void main() {
     float rim = exp(-abs(dd) * 70.0);          // reflexo fino na borda
     float shade = (1.0 - inside) * exp(dd * 9.0); // sombra logo abaixo da borda
     float strength = (i == 2) ? 0.28 : 0.38;
-    col = mix(col, DEEP, shade * 0.35);
+    col = mix(col, NIGHT, shade * 0.45);
     col = mix(col, sheetCol[i], light * strength);
     col += mix(sheetCol[i], PEACH, 0.35) * rim * 0.22;
   }
 
   // Mantém o canto da lupa e a parte de baixo mais escuros, para o texto continuar legível
   col = mix(col, DEEP, smoothstep(0.55, 1.1, d) * 0.3);
+  col = mix(col, NIGHT, smoothstep(0.7, 1.15, d) * 0.45); // canto inferior direito quase preto
 
   gl_FragColor = vec4(col, 1.0);
 }

@@ -10,6 +10,7 @@
   --cloud-dancer: #f0eee9; /* 11-4201 */
   --aqua-splash: #85ced1; /* 14-4812 */
   --deep-purple: #241a52; /* roxo escuro do degradê, o mesmo tom do vidro da lupa */
+  --night: #0c081c; /* quase preto arroxeado */
 
   /* Papéis (os componentes usam estes nomes) */
   --accent: var(--peach-fuzz);

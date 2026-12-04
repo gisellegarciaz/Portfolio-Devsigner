@@ -35,14 +35,61 @@
 }
 .hero__right {
   align-self: stretch; /* a lupa usa toda a altura do container */
+  /* sem margem à direita: a área da lupa vai até a borda da tela */
+  margin-right: calc(-1 * (var(--pad) + max(0px, (100vw - var(--maxw)) / 2)));
   min-height: 0;
   display: flex;
   align-items: center;
 }
 
 .hero__title {
+  position: relative;
+  z-index: 1;
   margin: 0;
   color: var(--cream);
+}
+
+/* Esfera de vidro atrás do nome */
+.hero__orb {
+  position: absolute;
+  z-index: 0;
+  top: 44%;
+  left: 52%;
+  width: min(80%, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  border: 1px solid rgba(240, 238, 233, 0.22);
+  background:
+    /* reflexo forte no alto à esquerda */
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 22%),
+    /* luz Aqua refletida embaixo à direita */
+    radial-gradient(circle at 72% 82%, rgba(133, 206, 209, 0.32), rgba(133, 206, 209, 0) 38%),
+    /* toque de Peach na borda esquerda */
+    radial-gradient(circle at 8% 60%, rgba(255, 190, 152, 0.22), rgba(255, 190, 152, 0) 30%),
+    /* miolo escuro: dá contraste para o lettering claro */
+    radial-gradient(circle at 50% 50%, rgba(12, 8, 28, 0.55), rgba(12, 8, 28, 0.15) 70%, rgba(12, 8, 28, 0) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.35),
+    inset 18px 24px 50px rgba(175, 164, 206, 0.25),
+    inset -30px -40px 70px rgba(12, 8, 28, 0.55),
+    0 50px 90px rgba(12, 8, 28, 0.45);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: blur(4px) saturate(160%);
+  animation: hero-orb-float 14s ease-in-out infinite;
+}
+:root[data-glass='distort'] .hero__orb {
+  backdrop-filter: url(#glass-distort) blur(3px) saturate(160%);
+}
+@keyframes hero-orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3%, -4%);
+  }
 }
 .hero__lettering svg {
   display: block;
@@ -61,12 +108,17 @@
   color: var(--lavender);
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero__orb {
+    animation: none;
+  }
   .hero__lettering svg {
     transition: color 0.35s ease; /* cresce sem animar */
   }
 }
 
 .hero__role {
+  position: relative;
+  z-index: 1;
   margin: 12px 0 0 4.5%;
   font-family: var(--font-serif);
   font-weight: 400;
@@ -93,6 +145,7 @@
   .hero__right {
     flex: 1 1 0;
     justify-content: center;
+    margin-right: 0;
   }
   .hero__lettering svg {
     max-width: 100%;

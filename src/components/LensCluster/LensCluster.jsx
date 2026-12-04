@@ -14,8 +14,10 @@ import './LensCluster.css';
 
 const MAG = 1.15;
 const START = { x: 620, y: 256 }; // posição inicial: revela "prototyping"
-// A lupa (anel de ~167 de raio) fica dentro da área do cluster.
+// Limites iniciais da lupa (unidades do SVG). Depois são recalculados a partir do hero,
+// para a lupa poder ir até a borda direita da tela e até o topo/fundo do hero.
 const LIMITS = { minX: 60, maxX: 960, minY: 90, maxY: 740 };
+const RING = 167; // raio externo do aro da lupa
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
@@ -76,6 +78,18 @@ export default function LensCluster() {
     let raf = 0;
     let current = 0;
     let centers = HIDDEN.map((w) => w.guess);
+    const limits = { ...LIMITS };
+
+    // Converte a caixa do hero (pixels da tela) para unidades do SVG e tira o raio do aro
+    const measureBounds = () => {
+      const m = svg.getScreenCTM();
+      const hero = svg.closest('section');
+      if (!m || !hero || !m.a) return;
+      const r = hero.getBoundingClientRect();
+      limits.maxX = Math.max(LIMITS.maxX, (r.right - m.e) / m.a - RING);
+      limits.minY = Math.min(LIMITS.minY, (r.top - m.f) / m.d + RING);
+      limits.maxY = Math.max(LIMITS.maxY, (r.bottom - m.f) / m.d - RING);
+    };
 
     // Centro de cada palavra escondida, medido de verdade quando as fontes carregam
     const measure = () => {
@@ -115,10 +129,10 @@ export default function LensCluster() {
     };
 
     const clamp = () => {
-      if (x < LIMITS.minX) { x = LIMITS.minX; vx = Math.abs(vx) * 0.45; }
-      if (x > LIMITS.maxX) { x = LIMITS.maxX; vx = -Math.abs(vx) * 0.45; }
-      if (y < LIMITS.minY) { y = LIMITS.minY; vy = Math.abs(vy) * 0.45; }
-      if (y > LIMITS.maxY) { y = LIMITS.maxY; vy = -Math.abs(vy) * 0.45; }
+      if (x < limits.minX) { x = limits.minX; vx = Math.abs(vx) * 0.45; }
+      if (x > limits.maxX) { x = limits.maxX; vx = -Math.abs(vx) * 0.45; }
+      if (y < limits.minY) { y = limits.minY; vy = Math.abs(vy) * 0.45; }
+      if (y > limits.maxY) { y = limits.maxY; vy = -Math.abs(vy) * 0.45; }
     };
 
     const markMoved = () => {
@@ -221,12 +235,20 @@ export default function LensCluster() {
     lens.addEventListener('keydown', onKeyDown);
 
     measure();
+    measureBounds();
     apply();
+    const onResize = () => {
+      measureBounds();
+      clamp();
+      apply();
+    };
+    window.addEventListener('resize', onResize);
     let disposed = false;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (disposed) return;
         measure();
+        measureBounds();
         apply();
       });
     }
@@ -234,6 +256,7 @@ export default function LensCluster() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
       lens.removeEventListener('pointerdown', onPointerDown);
       lens.removeEventListener('pointermove', onPointerMove);
       lens.removeEventListener('pointerup', onPointerEnd);

@@ -15,6 +15,8 @@ export default function Hero() {
     <section id="inicio" className="hero">
       <div className="container hero__container">
         <div className="hero__left">
+          {/* Esfera de vidro atrás do nome: distorce o fundo animado e flutua devagar */}
+          <span className="hero__orb" aria-hidden="true" />
           <h1 className="hero__title">
             <span className="hero__lettering" dangerouslySetInnerHTML={{ __html: lettering }} />
           </h1>
