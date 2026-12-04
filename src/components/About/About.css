@@ -77,6 +77,16 @@
 }
 
 /* ---------- cena de stickers ---------- */
+/* Tudo começa escondido: cada sticker só aparece na sua vez da animação (o GSAP revela) */
+.st-girl,
+.st-mac,
+.st-lamp,
+.st-pointer,
+.st-boom,
+.st-icon {
+  opacity: 0;
+  visibility: hidden;
+}
 .st {
   display: flex;
   justify-content: center;

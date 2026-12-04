@@ -75,6 +75,7 @@ export default function StickerScene() {
 
       if (reduce) {
         showFace('g3')();
+        gsap.set(q('.st-girl, .st-mac, .st-lamp'), { autoAlpha: 1 });
         gsap.set(icons, { left: placeX(RING), top: placeY(RING), autoAlpha: 1 });
         gsap.set(q('.st-boom, .st-pointer'), { autoAlpha: 0 });
         return;
@@ -150,7 +151,6 @@ export default function StickerScene() {
         role="img"
         aria-label="Ilustração: Giselle com um MacBook, cercada pelos ícones das ferramentas que usa: Figma, React, JavaScript, TypeScript, React Native, PostgreSQL, Python, Java, Illustrator e Photoshop"
         title="Clique para repetir">
-        <img className="st-boom" src={boom} alt="" draggable="false" />
         <div className="st-ring">
           {ICONS.map(([name, src]) => (
             <span key={name} className="st-icon">
@@ -168,6 +168,8 @@ export default function StickerScene() {
           <img className="st-lamp" src={lamp} alt="" draggable="false" />
         </div>
         <img className="st-pointer" src={pointer} alt="" draggable="false" />
+        {/* a explosão de ideias fica na frente de tudo */}
+        <img className="st-boom" src={boom} alt="" draggable="false" />
       </div>
     </div>
   );
