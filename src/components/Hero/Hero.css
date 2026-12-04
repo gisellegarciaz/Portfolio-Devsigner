@@ -169,14 +169,14 @@
 .hero__role {
   position: relative;
   z-index: 1;
-  margin: 12px 0 0;
+  margin: 20px 0 0;
   text-align: center; /* centralizado com o lettering e a esfera */
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(30px, 3.4vw, 46px);
   line-height: 1;
   letter-spacing: 0.01em;
-  color: var(--peach-fuzz); /* texto da máquina de escrever ("creative designer") */
+  color: var(--peach-fuzz);
   white-space: nowrap;
 }
 
