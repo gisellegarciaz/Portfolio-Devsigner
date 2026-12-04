@@ -60,6 +60,7 @@ export default function IntroTransition({ children }) {
 
     // hero e marquee: sobem juntos e somem enquanto o traço é desenhado
     const layers = Array.from(stickyRef.current.children).filter((el) => el !== fx);
+    const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     let last = -1;
@@ -73,6 +74,10 @@ export default function IntroTransition({ children }) {
       last = p;
 
       fx.style.visibility = p > 0 ? 'visible' : 'hidden';
+
+      // Nav: da metade da transição em diante (e no resto da página, já Peach) vira vidro claro
+      if (p >= 0.5) root.dataset.nav = 'light';
+      else delete root.dataset.nav;
 
       // Sobem até 10% da tela (de baixo para cima) e fazem fade out; no fim, só Peach
       const rise = reduce.matches ? 0 : -0.1 * vh * smoothstep(0, 0.85, p);
@@ -111,6 +116,7 @@ export default function IntroTransition({ children }) {
     window.addEventListener('resize', onResize);
     reduce.addEventListener('change', onResize);
     return () => {
+      delete root.dataset.nav;
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
