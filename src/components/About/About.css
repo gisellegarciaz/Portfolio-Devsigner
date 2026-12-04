@@ -1,0 +1,169 @@
+/* Sobre: logo depois da transição, sobre o Peach */
+.about {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(96px, 12vh, 140px) clamp(64px, 10vh, 120px);
+  color: var(--ink);
+}
+.about__inner {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+/* Texto: mesma fonte do marquee (Instrument Serif) */
+.about__text {
+  font-family: var(--font-serif);
+}
+.about__p {
+  margin: 0 0 1.1em;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  max-width: 34em;
+}
+.about__p--lead {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+.about__p em {
+  font-style: italic;
+  color: var(--viva-magenta);
+}
+
+/* Botão em pílula, no mesmo vidro claro da nav sobre o Peach */
+.about__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 0.6em;
+  padding: 4px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(236, 234, 232, 0.82), rgba(214, 211, 208, 0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(21, 15, 38, 0.06),
+    0 10px 30px rgba(21, 15, 38, 0.18);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.about__cta:hover {
+  color: var(--cloud-dancer);
+  background: var(--viva-magenta);
+  transform: translateY(-2px);
+}
+.about__cta span {
+  transition: transform 0.3s ease;
+}
+.about__cta:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- cena de stickers ---------- */
+.st {
+  display: flex;
+  justify-content: center;
+}
+.st-stage {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-stage img {
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(21, 15, 38, 0.18));
+}
+.st-boom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.st-ring {
+  position: absolute;
+  inset: 0;
+}
+.st-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.st-icon__img {
+  width: 100%;
+  height: 100%;
+}
+.st-hero {
+  position: absolute;
+  inset: 0;
+}
+.st-girl {
+  position: absolute;
+  left: 25%;
+  top: 12%;
+  width: 50%;
+  aspect-ratio: 1;
+}
+.st-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.st-face--g2,
+.st-face--g3 {
+  opacity: 0;
+  visibility: hidden;
+}
+.st-mac {
+  position: absolute;
+  left: 27%;
+  top: 38.5%;
+  width: 46%;
+}
+.st-lamp {
+  position: absolute;
+  left: 43.5%;
+  top: -1%;
+  width: 13%;
+}
+.st-pointer {
+  position: absolute;
+  left: 51%;
+  top: 8%;
+  width: 14%;
+  transform-origin: 40% 10%;
+}
+
+@media (max-width: 860px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+  .st-stage {
+    width: min(100%, 440px);
+  }
+}
