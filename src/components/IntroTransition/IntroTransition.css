@@ -1,0 +1,66 @@
+/* Área de rolagem da transição: 1 tela presa + 1,5 tela de rolagem para o traço e o fundo */
+.intro {
+  position: relative;
+  height: calc(100svh + 150svh);
+}
+
+.intro__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: calc(560px + var(--marquee-h) + var(--marquee-shadow)); /* acompanha o min-height do hero */
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* Hero embaixo, efeito no meio, marquee por cima (o traço sai de trás da fita) */
+.intro__sticky > .hero {
+  flex-shrink: 0;
+  z-index: 1;
+  isolation: isolate;
+}
+.intro__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+.intro__sticky > .marquee {
+  flex-shrink: 0;
+  z-index: 3;
+}
+
+.intro__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--peach-fuzz);
+  opacity: 0;
+}
+
+.intro__wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+.intro__stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0 2;
+}
+.intro__stroke--peach {
+  stroke: var(--peach-fuzz);
+}
+.intro__stroke--aqua {
+  stroke: var(--aqua-splash);
+}
+
+/* O resto da página continua sobre o Peach, como se a fita seguisse para baixo */
+.after-intro {
+  background: var(--peach-fuzz);
+}
