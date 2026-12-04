@@ -26,7 +26,9 @@ import ty from '../../assets/stickers/ty.webp';
   4. cara de surpresa;
   5. BOOM: explosão com zoom in que some rápido;
      Por trás dela, a lâmpada e o MacBook somem;
-  6. no final fica só a piscadinha, com os ícones dos programas num anel girando em volta.
+  6. piscadinha, e os ícones dos programas formam um anel girando em volta;
+  7. depois que todos os ícones entram, volta para a cara normal. Passando o mouse na figura,
+     ela pisca, cresce um pouco e inclina.
   Começa quando a cena entra na tela. Clicar nela repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
@@ -76,16 +78,41 @@ export default function StickerScene() {
       const counter = gsap.to(q('.st-icon__img'), { rotation: -360, duration: 60, ease: 'none', repeat: -1, paused: true });
       const float = gsap.to(q('.st-hero'), { y: -8, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
 
-      if (reduce) {
+      // hover na figura (só depois que a animação termina): piscadinha, cresce e inclina um pouco
+      const girl = q('.st-girl')[0];
+      let ready = false;
+      let hovering = false;
+      const hoverIn = () => {
+        hovering = true;
+        if (!ready) return;
         showFace('g3')();
-        gsap.set(q('.st-girl'), { autoAlpha: 1, yPercent: GIRL_DROP });
+        gsap.to(girl, { scale: 1.06, rotation: -5, duration: reduce ? 0 : 0.4, ease: 'back.out(2)', overwrite: 'auto' });
+      };
+      const hoverOut = () => {
+        hovering = false;
+        if (!ready) return;
+        showFace('g1')();
+        gsap.to(girl, { scale: 1, rotation: 0, duration: reduce ? 0 : 0.4, ease: 'power2.out', overwrite: 'auto' });
+      };
+      girl.addEventListener('pointerenter', hoverIn);
+      girl.addEventListener('pointerleave', hoverOut);
+      const removeHover = () => {
+        girl.removeEventListener('pointerenter', hoverIn);
+        girl.removeEventListener('pointerleave', hoverOut);
+      };
+
+      if (reduce) {
+        showFace('g1')();
+        gsap.set(girl, { autoAlpha: 1, yPercent: GIRL_DROP });
         gsap.set(icons, { left: placeX(RING), top: placeY(RING), autoAlpha: 1 });
         gsap.set(q('.st-boom, .st-pointer'), { autoAlpha: 0 });
-        return;
+        ready = true;
+        return removeHover;
       }
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'back.out(1.7)' } });
       tl.add(() => {
+        ready = false;
         spin.pause(0);
         counter.pause(0);
         float.pause(0);
@@ -97,7 +124,7 @@ export default function StickerScene() {
         .set(q('.st-pointer'), { xPercent: 260, yPercent: 160, autoAlpha: 0, rotation: -18, scale: 1 })
         .set(q('.st-boom'), { scale: 0.2, autoAlpha: 0, rotation: -25 })
         // 1. foto, e logo abaixo, com um pequeno atraso, o MacBook (vem de baixo)
-        .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8, yPercent: 0 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
+        .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8, yPercent: 0, overwrite: 'auto' }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
         .fromTo(q('.st-mac'), { scale: 0.6, autoAlpha: 0, yPercent: 60 }, { scale: 1, autoAlpha: 1, yPercent: 0, duration: 0.6 }, '-=0.35')
         // 2. a lâmpada vem no sentido contrário (de cima) e cai sobre a testa
         .to(q('.st-lamp'), { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' }, '+=0.15')
@@ -124,7 +151,13 @@ export default function StickerScene() {
           spin.play();
           counter.play();
         }, '<')
-        .add(() => float.play(), '>');
+        .add(() => float.play(), '>')
+        // depois que todos os ícones entraram, volta para a cara normal e o hover passa a valer
+        .add(showFace('g1'), '+=0.5')
+        .add(() => {
+          ready = true;
+          if (hovering) hoverIn();
+        });
 
       const st = gsap.timeline({
         scrollTrigger: {
@@ -143,6 +176,7 @@ export default function StickerScene() {
       stage.addEventListener('click', replay);
       return () => {
         stage.removeEventListener('click', replay);
+        removeHover();
         st.kill();
       };
     }, stage);
