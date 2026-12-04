@@ -21,7 +21,7 @@ const RING = 167; // raio externo do aro da lupa
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
-  { key: 'branding', x: 20, y: -5, size: 70, code: '--brand-color', guess: { x: 140, y: -25 } },
+  { key: 'branding', x: 500, y: 0, size: 70, code: '--brand-color', guess: { x: 625, y: -20 } },
   { key: 'figma', x: 820, y: 20, size: 76, code: 'auto layout: hug', guess: { x: 905, y: -2 } },
   { key: 'key visuals', x: 480, y: 110, size: 76, code: '// art direction', guess: { x: 655, y: 88 } },
   { key: 'react', x: 880, y: 220, size: 76, code: 'useState()', guess: { x: 965, y: 198 } },
