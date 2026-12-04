@@ -25,7 +25,8 @@ import ty from '../../assets/stickers/ty.webp';
   3. a mãozinha chega e clica na lâmpada;
   4. cara de surpresa;
   5. BOOM: explosão com zoom in que some rápido;
-  6. piscadinha, e os ícones dos programas formam um anel que gira em volta.
+     Por trás dela, a lâmpada e o MacBook somem;
+  6. no final fica só a piscadinha, com os ícones dos programas num anel girando em volta.
   Começa quando a cena entra na tela. Clicar nela repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
@@ -42,6 +43,8 @@ const ICONS = [
   ['Illustrator', ai],
   ['Photoshop', ps],
 ];
+// no final só fica a foto (piscadinha), centralizada no anel: desce 13% do palco = 26% dela
+const GIRL_DROP = 26;
 const RING = 43; // raio do anel em % do palco
 const START_ANGLE = -72; // dois ícones ladeando o topo: a lâmpada fica entre eles
 
@@ -75,7 +78,7 @@ export default function StickerScene() {
 
       if (reduce) {
         showFace('g3')();
-        gsap.set(q('.st-girl, .st-mac, .st-lamp'), { autoAlpha: 1 });
+        gsap.set(q('.st-girl'), { autoAlpha: 1, yPercent: GIRL_DROP });
         gsap.set(icons, { left: placeX(RING), top: placeY(RING), autoAlpha: 1 });
         gsap.set(q('.st-boom, .st-pointer'), { autoAlpha: 0 });
         return;
@@ -94,7 +97,7 @@ export default function StickerScene() {
         .set(q('.st-pointer'), { xPercent: 260, yPercent: 160, autoAlpha: 0, rotation: -18, scale: 1 })
         .set(q('.st-boom'), { scale: 0.2, autoAlpha: 0, rotation: -25 })
         // 1. foto, e logo abaixo, com um pequeno atraso, o MacBook (vem de baixo)
-        .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
+        .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8, yPercent: 0 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
         .fromTo(q('.st-mac'), { scale: 0.6, autoAlpha: 0, yPercent: 60 }, { scale: 1, autoAlpha: 1, yPercent: 0, duration: 0.6 }, '-=0.35')
         // 2. a lâmpada vem no sentido contrário (de cima) e cai sobre a testa
         .to(q('.st-lamp'), { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' }, '+=0.15')
@@ -110,6 +113,9 @@ export default function StickerScene() {
         // 5. BOOM: explode com zoom in e some rápido
         .to(q('.st-boom'), { scale: 1.2, rotation: 0, duration: 0.5, ease: 'power3.out' }, '-=0.1')
         .to(q('.st-boom'), { autoAlpha: 1, duration: 0.08, ease: 'none' }, '<')
+        // por trás da explosão: a lâmpada e o MacBook somem e a foto desce para o centro
+        .set(q('.st-lamp, .st-mac'), { autoAlpha: 0 }, '-=0.2')
+        .set(q('.st-girl'), { yPercent: GIRL_DROP }, '<')
         .to(q('.st-boom'), { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, '-=0.15')
         // 6. piscadinha; os ícones saem de trás e formam o anel, que fica girando
         .add(showFace('g3'), '<')
