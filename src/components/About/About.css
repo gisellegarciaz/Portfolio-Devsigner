@@ -1,4 +1,4 @@
-/* Sobre: logo depois da transição, sobre o Peach */
+/* Sobre / experiência: logo depois da transição, dentro da tela Peach (FolderReveal) */
 .about {
   position: relative;
   display: flex;
@@ -34,10 +34,9 @@
   letter-spacing: -0.005em;
 }
 .about__p strong {
-  /* Instrument Serif não tem negrito: engrossa com contorno, como no marquee */
-  font-weight: 400;
-  -webkit-text-stroke: 0.03em currentColor;
-  paint-order: stroke fill;
+  /* Instrument Serif não tem negrito: o navegador gera um (o contorno não aparecia no Safari) */
+  font-weight: 700;
+  font-synthesis-weight: auto;
 }
 .about__p em {
   font-style: italic;

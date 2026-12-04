@@ -1,0 +1,19 @@
+/* 1 tela presa + 1,1 tela de rolagem para a tela Peach encolher */
+.folder {
+  position: relative;
+  height: calc(100svh + 110svh);
+}
+.folder__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.folder__panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--peach-fuzz);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}

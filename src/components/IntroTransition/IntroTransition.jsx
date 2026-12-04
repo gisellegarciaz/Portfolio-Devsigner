@@ -72,7 +72,11 @@ export default function IntroTransition({ children }) {
       raf = 0;
       const vh = window.innerHeight;
       const total = Math.max(1, wrap.offsetHeight - vh);
-      const p = clamp01(-wrap.getBoundingClientRect().top / total);
+      const raw = -wrap.getBoundingClientRect().top / total;
+      // depois do fim, a área presa some: senão ela apareceria por trás quando a tela Peach
+      // seguinte encolher (FolderReveal)
+      stickyRef.current.style.visibility = raw > 1.001 ? 'hidden' : '';
+      const p = clamp01(raw);
       if (Math.abs(p - last) < 0.0005) return;
       last = p;
 

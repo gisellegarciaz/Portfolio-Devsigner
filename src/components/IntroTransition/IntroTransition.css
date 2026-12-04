@@ -61,10 +61,10 @@
   stroke: var(--aqua-splash);
 }
 
-/* O resto da página continua sobre o Peach, como se a fita seguisse para baixo */
+/* A seção seguinte (tela Peach, ver FolderReveal) sobe por cima do fim da transição:
+   o conteúdo aparece logo que fica tudo Peach */
 .after-intro {
   position: relative;
   z-index: 1;
-  margin-top: -36svh; /* sobe por cima do fim da transição: o conteúdo aparece logo que fica tudo Peach */
-  background: var(--peach-fuzz);
+  margin-top: -36svh;
 }

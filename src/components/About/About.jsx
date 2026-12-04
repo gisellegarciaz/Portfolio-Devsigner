@@ -56,7 +56,7 @@ export default function About() {
   }, []);
 
   return (
-    <section id="sobre" className="about">
+    <section id="experiencia" className="about">
       <div className="about__inner">
         <div ref={textRef} className="about__text">
           <p className="about__p about__p--lead">
