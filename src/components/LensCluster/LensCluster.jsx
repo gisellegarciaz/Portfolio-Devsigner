@@ -28,9 +28,9 @@ const HIDDEN = [
   { key: 'research', x: 30, y: 280, size: 76, code: 'const insights = []', guess: { x: 145, y: 258 } },
   { key: 'prototyping', x: 470, y: 280, size: 76, code: '<span class="ui">', guess: { x: 630, y: 258 } },
   { key: 'backend', x: 30, y: 490, size: 76, code: 'GET /api/tasks', guess: { x: 145, y: 468 } },
-  { key: 'salesforce', x: 610, y: 490, size: 76, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 775, y: 468 } },
+  { key: 'salesforce', x: 20, y: 770, size: 76, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 185, y: 748 } },
   { key: 'accessibility', x: 670, y: 600, size: 76, code: 'aria-live="polite"', guess: { x: 835, y: 578 } },
-  { key: 'design systems', x: 20, y: 770, size: 76, code: 'tokens.color.accent', guess: { x: 235, y: 748 } },
+  { key: 'design systems', x: 650, y: 485, size: 72, code: 'tokens.color.accent', guess: { x: 840, y: 464 } },
   { key: 'user testing', x: 20, y: 860, size: 70, code: 'n = 5 users', guess: { x: 175, y: 840 } },
   { key: 'adobe suite', x: 640, y: 860, size: 70, code: 'ps · ai · ae · id', guess: { x: 800, y: 840 } },
 ];
