@@ -30,8 +30,8 @@ import ty from '../../assets/stickers/ty.webp';
   6. piscadinha, e os ícones dos programas formam um anel girando em volta;
   7. depois que todos os ícones entram, volta para a cara normal. Passando o mouse na figura,
      ela pisca, cresce um pouco e inclina; nos ícones, o mesmo zoom leve com inclinação.
-  O passo 1 começa quando a cena entra na tela (ela sobe junto com a rolagem); do 2 em
-  diante, só depois que o texto ao lado terminou de aparecer. Clicar na cena repete a animação.
+  O passo 1 começa junto com o texto, quando a tela Peach prende no topo (tudo já Peach);
+  do 2 em diante, só depois que o texto ao lado terminou de aparecer. Clicar na cena repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
 
@@ -188,8 +188,9 @@ export default function StickerScene() {
 
       const st = gsap.timeline({
         scrollTrigger: {
-          trigger: stage,
-          start: 'top 80%',
+          // começa junto com o texto: quando a tela Peach prende no topo (já está tudo Peach)
+          trigger: stage.closest('.folder') || stage,
+          start: 'top 3%',
           once: true,
           onEnter: () => tl.play(0),
         },
