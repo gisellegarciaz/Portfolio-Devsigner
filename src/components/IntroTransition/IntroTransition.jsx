@@ -4,13 +4,12 @@ import './IntroTransition.css';
 /*
   Transição da primeira tela, guiada pela rolagem.
   O hero (e o marquee) ficam presos na tela enquanto se rola por esta área. Conforme a rolagem
-  avança, um traço grosso em onda (o mesmo do PageTransition) é desenhado saindo de trás do
-  marquee, como se a fita Peach continuasse para baixo, e o fundo Peach aparece aos poucos.
+  avança, um traço grosso em onda (o mesmo do PageTransition) é desenhado por cima de tudo, como se a fita Peach continuasse para baixo, e o fundo Peach aparece aos poucos.
   Rolando de volta, o traço se desfaz e o fundo some. Nada roda sozinho: tudo segue a rolagem.
 
   Junto com o traço, hero e marquee sobem 10% da tela e somem em fade; no fim fica tudo Peach.
 
-  Ordem das camadas dentro da área presa: hero < efeito (fundo + traço) < marquee.
+  Ordem das camadas dentro da área presa: hero < marquee < efeito (fundo + traço): o traço passa por cima da fita.
 */
 
 const VB_W = 1316;
@@ -20,7 +19,7 @@ const MIN_STROKE = 2;
 const RIM = 18; // borda Aqua do traço, como a sombra do marquee
 
 // Onda em S de baixo para cima e de cima para baixo, passando da tela (±330) para cobrir tudo
-// quando engrossa. Começa embaixo à esquerda: sai de trás do marquee.
+// quando engrossa. Começa embaixo à esquerda e passa por cima do marquee.
 const WAVE_PATH = (() => {
   const segments = 6;
   const startX = -140;

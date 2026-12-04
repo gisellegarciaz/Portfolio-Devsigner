@@ -14,7 +14,7 @@
   isolation: isolate;
 }
 
-/* Hero embaixo, efeito no meio, marquee por cima (o traço sai de trás da fita) */
+/* Hero embaixo, marquee no meio, efeito (traço + fundo Peach) por cima de tudo */
 .intro__sticky > .hero {
   flex-shrink: 0;
   z-index: 1;
@@ -23,13 +23,13 @@
 .intro__fx {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   visibility: hidden;
 }
 .intro__sticky > .marquee {
   flex-shrink: 0;
-  z-index: 3;
+  z-index: 2;
 }
 
 .intro__bg {
