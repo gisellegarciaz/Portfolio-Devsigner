@@ -24,11 +24,14 @@ export default function About() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return undefined;
 
+    let cancelled = false;
     const ctx = gsap.context(() => {}, el);
-    // espera a fonte carregar: as quebras de linha dependem dela
-    document.fonts.ready.then(() =>
+    // espera a fonte carregar: as quebras de linha dependem dela.
+    // (no modo dev o React monta, desmonta e monta de novo: o "cancelled" evita dividir o texto duas vezes)
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
       ctx.add(() => {
-        const trigger = { trigger: el, start: 'top 75%', once: true };
+        const trigger = { trigger: el, start: 'top 85%', once: true };
         SplitText.create('.about__p', {
           type: 'lines',
           mask: 'lines',
@@ -36,17 +39,20 @@ export default function About() {
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 100,
-              opacity: 0,
-              duration: 0.9,
+              autoAlpha: 0,
+              duration: 1.1,
               ease: 'power3.out',
-              stagger: 0.09,
+              stagger: 0.22, // uma linha de cada vez
               scrollTrigger: trigger,
             }),
         });
-        gsap.from('.about__cta', { y: 16, opacity: 0, duration: 0.7, ease: 'power3.out', delay: 0.9, scrollTrigger: trigger });
-      })
-    );
-    return () => ctx.revert();
+        gsap.from('.about__cta', { y: 16, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 2.4, scrollTrigger: trigger });
+      });
+    });
+    return () => {
+      cancelled = true;
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -54,8 +60,8 @@ export default function About() {
       <div className="about__inner">
         <div ref={textRef} className="about__text">
           <p className="about__p about__p--lead">
-            Product Designer <em>que também programa</em>, do conceito à entrega. Combino UX/UI, design systems e
-            desenvolvimento com React e Salesforce (LWC e Apex) para que experiência e viabilidade técnica sejam
+            <strong>Product Designer</strong> <em>que também programa</em>, do conceito à entrega. Combino{' '}
+            <strong>UX/UI</strong>, design systems e <strong>desenvolvimento</strong> com React e Salesforce (LWC e Apex) para que experiência e viabilidade técnica sejam
             pensadas juntas.
           </p>
           <p className="about__p">

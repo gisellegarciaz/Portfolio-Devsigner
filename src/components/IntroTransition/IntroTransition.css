@@ -1,7 +1,8 @@
-/* Área de rolagem da transição: 1 tela presa + 1,5 tela de rolagem para o traço e o fundo */
+/* Área de rolagem da transição: 1 tela presa + 1,2 tela de rolagem.
+   A transição acaba em 70% dela (84svh); os últimos 36svh são cobertos pela seção seguinte */
 .intro {
   position: relative;
-  height: calc(100svh + 150svh);
+  height: calc(100svh + 120svh);
 }
 
 .intro__sticky {
@@ -62,5 +63,8 @@
 
 /* O resto da página continua sobre o Peach, como se a fita seguisse para baixo */
 .after-intro {
+  position: relative;
+  z-index: 1;
+  margin-top: -36svh; /* sobe por cima do fim da transição: o conteúdo aparece logo que fica tudo Peach */
   background: var(--peach-fuzz);
 }

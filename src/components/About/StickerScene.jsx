@@ -181,7 +181,7 @@ export default function StickerScene() {
       const st = gsap.timeline({
         scrollTrigger: {
           trigger: stage,
-          start: 'top 55%',
+          start: 'top 80%',
           once: true,
           onEnter: () => tl.play(0),
         },

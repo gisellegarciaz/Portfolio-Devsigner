@@ -1,10 +1,9 @@
 /* Sobre: logo depois da transição, sobre o Peach */
 .about {
   position: relative;
-  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-block: clamp(96px, 12vh, 140px) clamp(64px, 10vh, 120px);
+  padding-block: clamp(40px, 6vh, 64px) clamp(64px, 10vh, 120px);
   color: var(--ink);
 }
 .about__inner {
@@ -33,6 +32,12 @@
   font-size: clamp(30px, 3vw, 46px);
   line-height: 1.12;
   letter-spacing: -0.005em;
+}
+.about__p strong {
+  /* Instrument Serif não tem negrito: engrossa com contorno, como no marquee */
+  font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
+  paint-order: stroke fill;
 }
 .about__p em {
   font-style: italic;

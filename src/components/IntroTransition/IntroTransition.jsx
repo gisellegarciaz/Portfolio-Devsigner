@@ -17,6 +17,9 @@ const VB_H = 664;
 const MAX_STROKE = 560;
 const MIN_STROKE = 2;
 const RIM = 18; // borda Aqua do traço, como a sombra do marquee
+// a transição termina (tela toda Peach) em 70% da rolagem; nos últimos 30% a seção
+// seguinte já vem subindo por cima (ver .after-intro no CSS)
+const END = 0.7;
 
 // Onda em S de baixo para cima e de cima para baixo, passando da tela (±330) para cobrir tudo
 // quando engrossa. Começa embaixo à esquerda e passa por cima do marquee.
@@ -75,13 +78,13 @@ export default function IntroTransition({ children }) {
 
       fx.style.visibility = p > 0 ? 'visible' : 'hidden';
 
-      // Nav: da metade da transição em diante (e no resto da página, já Peach) vira vidro claro
-      if (p >= 0.5) root.dataset.nav = 'light';
+      // Nav: a partir de ~metade da transição em diante (e no resto da página, já Peach) vira vidro claro
+      if (p >= 0.4) root.dataset.nav = 'light';
       else delete root.dataset.nav;
 
       // Sobem até 10% da tela (de baixo para cima) e fazem fade out; no fim, só Peach
-      const rise = reduce.matches ? 0 : -0.1 * vh * smoothstep(0, 0.85, p);
-      const fade = 1 - smoothstep(0.3, 0.85, p);
+      const rise = reduce.matches ? 0 : -0.1 * vh * smoothstep(0, END, p);
+      const fade = 1 - smoothstep(0.25, END - 0.05, p);
       layers.forEach((el) => {
         el.style.transform = rise ? `translate3d(0, ${rise.toFixed(1)}px, 0)` : '';
         el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
@@ -89,11 +92,11 @@ export default function IntroTransition({ children }) {
       });
 
       // Fundo Peach: entra devagar, depois que o traço já começou
-      bgRef.current.style.opacity = String(smoothstep(0.35, 0.95, p));
+      bgRef.current.style.opacity = String(smoothstep(0.3, END, p));
 
       // Traço: o comprimento acompanha a rolagem 1:1 (o próprio scroll é a "easing"),
       // e a espessura cresce devagar no começo e acelera no fim, até cobrir a tela
-      const d = reduce.matches ? 0 : clamp01(p / 0.85);
+      const d = reduce.matches ? 0 : clamp01(p / (END - 0.05));
       const width = MIN_STROKE + (MAX_STROKE - MIN_STROKE) * easeInCubic(d);
       const dash = `${d} 2`;
       peachRef.current.style.strokeDasharray = dash;
@@ -101,7 +104,7 @@ export default function IntroTransition({ children }) {
       aquaRef.current.style.strokeDasharray = dash;
       aquaRef.current.style.strokeWidth = String(width + RIM);
       // a borda Aqua some quando a tela fica toda Peach
-      aquaRef.current.style.opacity = String(1 - smoothstep(0.7, 1, p));
+      aquaRef.current.style.opacity = String(1 - smoothstep(END - 0.2, END, p));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
