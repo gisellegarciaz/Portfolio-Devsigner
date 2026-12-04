@@ -8,6 +8,8 @@ import './IntroTransition.css';
   marquee, como se a fita Peach continuasse para baixo, e o fundo Peach aparece aos poucos.
   Rolando de volta, o traço se desfaz e o fundo some. Nada roda sozinho: tudo segue a rolagem.
 
+  Junto com o traço, hero e marquee sobem 10% da tela e somem em fade; no fim fica tudo Peach.
+
   Ordem das camadas dentro da área presa: hero < efeito (fundo + traço) < marquee.
 */
 
@@ -46,6 +48,7 @@ const smoothstep = (a, b, v) => {
 
 export default function IntroTransition({ children }) {
   const wrapRef = useRef(null);
+  const stickyRef = useRef(null);
   const fxRef = useRef(null);
   const bgRef = useRef(null);
   const peachRef = useRef(null);
@@ -56,6 +59,8 @@ export default function IntroTransition({ children }) {
     const fx = fxRef.current;
     if (!wrap || !fx) return undefined;
 
+    // hero e marquee: sobem juntos e somem enquanto o traço é desenhado
+    const layers = Array.from(stickyRef.current.children).filter((el) => el !== fx);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     let last = -1;
@@ -69,6 +74,15 @@ export default function IntroTransition({ children }) {
       last = p;
 
       fx.style.visibility = p > 0 ? 'visible' : 'hidden';
+
+      // Sobem até 10% da tela (de baixo para cima) e fazem fade out; no fim, só Peach
+      const rise = reduce.matches ? 0 : -0.1 * vh * smoothstep(0, 0.85, p);
+      const fade = 1 - smoothstep(0.3, 0.85, p);
+      layers.forEach((el) => {
+        el.style.transform = rise ? `translate3d(0, ${rise.toFixed(1)}px, 0)` : '';
+        el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
+        el.style.visibility = fade <= 0 ? 'hidden' : '';
+      });
 
       // Fundo Peach: entra devagar, depois que o traço já começou
       bgRef.current.style.opacity = String(smoothstep(0.35, 0.95, p));
@@ -107,7 +121,7 @@ export default function IntroTransition({ children }) {
 
   return (
     <div ref={wrapRef} className="intro">
-      <div className="intro__sticky">
+      <div ref={stickyRef} className="intro__sticky">
         {children}
         <div ref={fxRef} className="intro__fx" aria-hidden="true">
           <div ref={bgRef} className="intro__bg" />
