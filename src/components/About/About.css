@@ -148,13 +148,13 @@
 .st-lamp {
   position: absolute;
   left: 43.5%;
-  top: -1%;
+  top: 3%; /* encosta na testa */
   width: 13%;
 }
 .st-pointer {
   position: absolute;
   left: 51%;
-  top: 8%;
+  top: 12%;
   width: 14%;
   transform-origin: 40% 10%;
 }

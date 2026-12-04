@@ -20,11 +20,12 @@ import ty from '../../assets/stickers/ty.webp';
 
 /*
   Cena de stickers (inspirada no vídeo IntroMotion):
-  1. a foto e o MacBook "colam" na tela;
-  2. os ícones dos programas saem de trás e formam um anel que gira devagar;
-  3. a lâmpada cai acima da cabeça, a mãozinha chega e clica nela;
-  4. cara de surpresa, BOOM atrás, os ícones são empurrados para fora e voltam;
-  5. piscadinha, e a cena fica flutuando.
+  1. a foto e, logo abaixo com um pequeno atraso, o MacBook;
+  2. a lâmpada vem no sentido contrário (de cima) e cai sobre a testa;
+  3. a mãozinha chega e clica na lâmpada;
+  4. cara de surpresa;
+  5. BOOM: explosão com zoom in que some rápido;
+  6. piscadinha, e os ícones dos programas formam um anel que gira em volta.
   Começa quando a cena entra na tela. Clicar nela repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
@@ -80,37 +81,43 @@ export default function StickerScene() {
       }
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'back.out(1.7)' } });
-      tl.add(showFace('g1'))
+      tl.add(() => {
+        spin.pause(0);
+        counter.pause(0);
+        float.pause(0);
+      })
+        .add(showFace('g1'))
         .set(icons, { left: '50%', top: '50%', scale: 0, autoAlpha: 0 })
-        .set(q('.st-lamp'), { yPercent: -260, autoAlpha: 0, scale: 1 })
-        .set(q('.st-pointer'), { xPercent: 260, yPercent: 160, autoAlpha: 0, rotation: -18 })
-        .set(q('.st-boom'), { scale: 0, autoAlpha: 0, rotation: -20 })
-        // 1. foto e MacBook colando
+        .set(q('.st-girl, .st-mac'), { autoAlpha: 0 })
+        .set(q('.st-lamp'), { yPercent: -260, autoAlpha: 0, scale: 1, rotation: 0 })
+        .set(q('.st-pointer'), { xPercent: 260, yPercent: 160, autoAlpha: 0, rotation: -18, scale: 1 })
+        .set(q('.st-boom'), { scale: 0.2, autoAlpha: 0, rotation: -25 })
+        // 1. foto, e logo abaixo, com um pequeno atraso, o MacBook (vem de baixo)
         .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
-        .fromTo(q('.st-mac'), { scale: 0.4, autoAlpha: 0, y: 40 }, { scale: 1, autoAlpha: 1, y: 0, duration: 0.6 }, '-=0.45')
-        // 2. ícones formando o anel
-        .to(icons, { left: placeX(RING), top: placeY(RING), scale: 1, autoAlpha: 1, duration: 0.8, stagger: 0.06 }, '-=0.2')
+        .fromTo(q('.st-mac'), { scale: 0.6, autoAlpha: 0, yPercent: 60 }, { scale: 1, autoAlpha: 1, yPercent: 0, duration: 0.6 }, '-=0.35')
+        // 2. a lâmpada vem no sentido contrário (de cima) e cai sobre a testa
+        .to(q('.st-lamp'), { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' }, '+=0.15')
+        // 3. a mãozinha chega e clica na lâmpada
+        .to(q('.st-pointer'), { xPercent: 0, yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.7, ease: 'power3.out' }, '+=0.15')
+        .to(q('.st-pointer'), { scale: 0.82, duration: 0.12, ease: 'power2.in' })
+        .to(q('.st-lamp'), { scale: 1.2, duration: 0.12, ease: 'power2.out' }, '<')
+        .to(q('.st-pointer'), { scale: 1, duration: 0.2, ease: 'power2.out' })
+        .to(q('.st-lamp'), { scale: 1, duration: 0.3 }, '<')
+        // 4. cara de surpresa
+        .add(showFace('g2'), '<')
+        .to(q('.st-pointer'), { xPercent: 300, yPercent: 120, autoAlpha: 0, rotation: 20, duration: 0.5, ease: 'power2.in' }, '+=0.2')
+        // 5. BOOM: explode com zoom in e some rápido
+        .to(q('.st-boom'), { scale: 1.2, rotation: 0, duration: 0.5, ease: 'power3.out' }, '-=0.1')
+        .to(q('.st-boom'), { autoAlpha: 1, duration: 0.08, ease: 'none' }, '<')
+        .to(q('.st-boom'), { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, '-=0.15')
+        // 6. piscadinha; os ícones saem de trás e formam o anel, que fica girando
+        .add(showFace('g3'), '<')
+        .to(icons, { left: placeX(RING), top: placeY(RING), scale: 1, autoAlpha: 1, duration: 0.8, stagger: 0.05 }, '<')
         .add(() => {
           spin.play();
           counter.play();
         }, '<')
-        // 3. lâmpada cai, mãozinha chega e clica
-        .to(q('.st-lamp'), { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' }, '+=0.1')
-        .to(q('.st-pointer'), { xPercent: 0, yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.7, ease: 'power3.out' }, '+=0.1')
-        .to(q('.st-pointer'), { scale: 0.82, duration: 0.12, ease: 'power2.in' })
-        .to(q('.st-lamp'), { scale: 1.25, duration: 0.12, ease: 'power2.out' }, '<')
-        .to(q('.st-pointer'), { scale: 1, duration: 0.2, ease: 'power2.out' })
-        .add(showFace('g2'), '<')
-        // 4. BOOM: explosão atrás, ícones empurrados para fora e de volta
-        .to(q('.st-boom'), { scale: 1.15, autoAlpha: 1, rotation: 0, duration: 0.45, ease: 'back.out(2.5)' }, '+=0.25')
-        .to(icons, { left: placeX(RING + 9), top: placeY(RING + 9), duration: 0.35, ease: 'power2.out' }, '<')
-        .to(q('.st-pointer'), { xPercent: 300, yPercent: 120, autoAlpha: 0, rotation: 20, duration: 0.5, ease: 'power2.in' }, '<')
-        .to(q('.st-lamp'), { scale: 1, duration: 0.4 }, '<')
-        .to(q('.st-boom'), { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, '+=0.35')
-        .to(icons, { left: placeX(RING), top: placeY(RING), duration: 0.9, ease: 'elastic.out(1, 0.5)', stagger: 0.02 }, '<')
-        // 5. piscadinha e flutua
-        .add(showFace('g3'), '<0.2')
-        .add(() => float.play());
+        .add(() => float.play(), '>');
 
       const st = gsap.timeline({
         scrollTrigger: {
@@ -123,7 +130,6 @@ export default function StickerScene() {
 
       const replay = () => {
         if (tl.isActive()) return;
-        float.pause();
         gsap.set(q('.st-hero'), { y: 0 });
         tl.play(0);
       };
