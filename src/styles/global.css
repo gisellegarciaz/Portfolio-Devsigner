@@ -2,27 +2,43 @@
    Tokens. Para trocar a cor de destaque do site inteiro, mude só --accent.
 ------------------------------------------------------------------- */
 :root {
-  --accent: #9aa5f5;
-  --cream: #f0e8d5;
-  --cream-dark: #dcd3c0;
-  --pink: #f58ac0;
+  /* Paleta: cores Pantone do ano */
+  --very-peri: #6667ab; /* 17-3938 */
+  --viva-magenta: #bb2649; /* 18-1750 */
+  --peach-fuzz: #ffbe98; /* 13-1023 */
+  --lavender: #afa4ce; /* 15-3817 */
+  --cloud-dancer: #f0eee9; /* 11-4201 */
+  --aqua-splash: #85ced1; /* 14-4812 */
+  --deep-purple: #241a52; /* roxo escuro do degradê, o mesmo tom do vidro da lupa */
+  --night: #0c081c; /* quase preto arroxeado */
+
+  /* Papéis (os componentes usam estes nomes) */
+  --accent: var(--peach-fuzz);
+  --cream: var(--cloud-dancer); /* textos claros */
+  --cream-dark: #d6d2ca; /* Cloud Dancer um pouco mais escuro, para texto secundário */
+  --pink: var(--viva-magenta);
   --ink: #150f26;
-  --hidden-word: #c9d0ff;
-  --emphasis: #4650c8; /* azul de ênfase no painel creme */
+  --hidden-word: var(--aqua-splash);
+  --emphasis: var(--viva-magenta); /* ênfase no painel claro */
   --rgb-r: #ff2d55;
   --rgb-g: #2dff9a;
   --rgb-b: #2d7bff;
 
-  --bg-a: #14101f;
-  --bg-b: #1c1236;
-  --bg-c: #27154f;
-  --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 58%, var(--bg-c) 100%);
+  --bg-a: var(--very-peri);
+  --bg-b: #45389a; /* roxo saturado entre o Very Peri e o roxo da lupa */
+  --bg-c: var(--deep-purple);
+  --page-gradient: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 40%, var(--bg-c) 100%);
 
   --maxw: 1440px;
   --pad: clamp(20px, 5.6vw, 80px); /* padding lateral: 80px no desktop */
+  /* Altura fixa do marquee: o hero desconta esse valor para a faixa ficar no "chão" da primeira tela */
+  --marquee-font: clamp(22px, 2.4vw, 34px);
+  --marquee-h: calc(var(--marquee-font) * 1.2 + 10px);
+  --marquee-shadow: 8px; /* sombra sólida em cima da faixa; também descontada do hero */
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Gravitas One', Georgia, serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
   /* Deseo é carregada por src/lib/loadDeseo.js se o arquivo existir; senão cai na Playball. */
   --font-contact: 'Deseo', 'Playball', cursive;

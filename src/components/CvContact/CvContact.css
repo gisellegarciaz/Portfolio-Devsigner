@@ -88,11 +88,11 @@
 /* ---------- Contato ---------- */
 .panel--contact {
   flex: 1 1 560px;
-  border: 1px solid rgba(240, 232, 213, 0.22);
-  background: rgba(240, 232, 213, 0.05);
+  border: 1px solid rgba(240, 238, 233, 0.22);
+  background: rgba(240, 238, 233, 0.05);
 }
 .panel--contact .panel__label {
-  color: rgba(240, 232, 213, 0.8);
+  color: rgba(240, 238, 233, 0.8);
 }
 .panel__title--contact {
   margin-bottom: 40px;
@@ -113,13 +113,13 @@
 }
 .field label {
   font-size: 15px;
-  color: rgba(240, 232, 213, 0.9);
+  color: rgba(240, 238, 233, 0.9);
 }
 .field input,
 .field textarea {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid rgba(240, 232, 213, 0.5);
+  border: 1px solid rgba(240, 238, 233, 0.5);
   border-radius: 16px;
   background: rgba(21, 15, 38, 0.5);
   color: var(--cream);
@@ -137,7 +137,7 @@
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(240, 232, 213, 0.62);
+  color: rgba(240, 238, 233, 0.62);
 }
 .field input:focus-visible,
 .field textarea:focus-visible {
@@ -185,7 +185,7 @@
   margin: 40px 0 0;
   font-size: 16px;
   line-height: 1.7;
-  color: rgba(240, 232, 213, 0.85);
+  color: rgba(240, 238, 233, 0.85);
 }
 .direct__link {
   text-decoration: underline;

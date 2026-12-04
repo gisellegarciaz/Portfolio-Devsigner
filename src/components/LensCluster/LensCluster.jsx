@@ -2,38 +2,53 @@ import { useEffect, useRef, useState } from 'react';
 import './LensCluster.css';
 
 /*
-  Cluster de palavras + lupa, tudo em um único SVG (viewBox "0 -60 680 760").
+  Cluster de palavras + lupa, tudo em um único SVG (viewBox "0 -40 1040 840", mais largo
+  que alto: no desktop ele ocupa ~65% da largura do hero).
   - Camada de baixo: as 3 palavras visíveis.
   - A lupa é um grupo desenhado em torno de (0, 0) e movido com translate(x, y).
   - Dentro do vidro (recortado em círculo) está uma segunda camada com as MESMAS coordenadas
-    do cluster: as 6 palavras, ampliadas 1.15× em torno do centro da lente. Para isso o grupo
+    do cluster: as 3 visíveis + as escondidas, ampliadas 1.15× em torno do centro da lente. Para isso o grupo
     de conteúdo recebe scale(1.15) translate(-x, -y) a cada movimento.
   Mover a lupa só atualiza dois atributos `transform`, sem re-render do React.
 */
 
 const MAG = 1.15;
-const START = { x: 280, y: 226 }; // posição inicial: revela "prototyping"
-// A lupa (anel de ~167 de raio) fica dentro da área do hero: de cima até "motion" embaixo.
-const LIMITS = { minX: 40, maxX: 600, minY: 100, maxY: 620 };
+const START = { x: 620, y: 256 }; // posição inicial: revela "prototyping"
+// Limites iniciais da lupa (unidades do SVG). Depois são recalculados a partir do hero,
+// para a lupa poder ir até a borda direita da tela e até o topo/fundo do hero (e passar um pouco).
+const LIMITS = { minX: 60, maxX: 960, minY: 90, maxY: 740 };
+const RING = 167; // raio externo do aro da lupa
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
-  { key: 'prototyping', x: 124, y: 245, size: 80, code: '<span class="ui">', guess: { x: 300, y: 222 } },
-  { key: 'backend', x: 230, y: 440, size: 84, code: 'GET /api/tasks', guess: { x: 355, y: 416 } },
-  { key: 'motion', x: 170, y: 635, size: 84, code: '// after effects', guess: { x: 278, y: 611 } },
+  { key: 'branding', x: 500, y: 0, size: 70, code: '--brand-color', guess: { x: 625, y: -20 } },
+  { key: 'figma', x: 820, y: 20, size: 76, code: 'auto layout: hug', guess: { x: 905, y: -2 } },
+  { key: 'key visuals', x: 480, y: 110, size: 76, code: '// art direction', guess: { x: 655, y: 88 } },
+  { key: 'react', x: 880, y: 220, size: 76, code: 'useState()', guess: { x: 965, y: 198 } },
+  { key: 'research', x: 30, y: 280, size: 76, code: 'const insights = []', guess: { x: 145, y: 258 } },
+  { key: 'prototyping', x: 470, y: 280, size: 76, code: '<span class="ui">', guess: { x: 630, y: 258 } },
+  { key: 'backend', x: 30, y: 490, size: 76, code: 'GET /api/tasks', guess: { x: 145, y: 468 } },
+  { key: 'salesforce', x: 20, y: 770, size: 76, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 185, y: 748 } },
+  { key: 'accessibility', x: 670, y: 600, size: 76, code: 'aria-live="polite"', guess: { x: 835, y: 578 } },
+  { key: 'design systems', x: 650, y: 485, size: 72, code: 'tokens.color.accent', guess: { x: 840, y: 464 } },
+  { key: 'user testing', x: 20, y: 860, size: 70, code: 'n = 5 users', guess: { x: 175, y: 840 } },
+  { key: 'adobe suite', x: 640, y: 860, size: 70, code: 'ps · ai · ae · id', guess: { x: 800, y: 840 } },
 ];
 
 function VisibleWords() {
   return (
     <>
-      <text className="lc-ux" x="30" y="150">
+      <text className="lc-ux" x="20" y="175">
         UX/UI
       </text>
-      <text className="lc-front" x="120" y="345">
+      <text className="lc-front" x="330" y="395">
         frontend
       </text>
-      <text className="lc-graphic" x="30" y="540">
+      <text className="lc-graphic" x="40" y="600">
         graphic
+      </text>
+      <text className="lc-motion" x="600" y="780">
+        motion
       </text>
     </>
   );
@@ -68,6 +83,20 @@ export default function LensCluster() {
     let raf = 0;
     let current = 0;
     let centers = HIDDEN.map((w) => w.guess);
+    const limits = { ...LIMITS };
+
+    // Converte a caixa do hero (pixels da tela) para unidades do SVG e tira o raio do aro
+    const measureBounds = () => {
+      const m = svg.getScreenCTM();
+      const hero = svg.closest('section');
+      if (!m || !hero || !m.a) return;
+      const r = hero.getBoundingClientRect();
+      // a lupa pode passar até metade do aro para fora: parece deslizar para fora da tela
+      const reach = RING * 0.5;
+      limits.maxX = Math.max(LIMITS.maxX, (r.right - m.e) / m.a - reach);
+      limits.minY = Math.min(LIMITS.minY, (r.top - m.f) / m.d + reach);
+      limits.maxY = Math.max(LIMITS.maxY, (r.bottom - m.f) / m.d - reach);
+    };
 
     // Centro de cada palavra escondida, medido de verdade quando as fontes carregam
     const measure = () => {
@@ -107,10 +136,10 @@ export default function LensCluster() {
     };
 
     const clamp = () => {
-      if (x < LIMITS.minX) { x = LIMITS.minX; vx = Math.abs(vx) * 0.45; }
-      if (x > LIMITS.maxX) { x = LIMITS.maxX; vx = -Math.abs(vx) * 0.45; }
-      if (y < LIMITS.minY) { y = LIMITS.minY; vy = Math.abs(vy) * 0.45; }
-      if (y > LIMITS.maxY) { y = LIMITS.maxY; vy = -Math.abs(vy) * 0.45; }
+      if (x < limits.minX) { x = limits.minX; vx = Math.abs(vx) * 0.45; }
+      if (x > limits.maxX) { x = limits.maxX; vx = -Math.abs(vx) * 0.45; }
+      if (y < limits.minY) { y = limits.minY; vy = Math.abs(vy) * 0.45; }
+      if (y > limits.maxY) { y = limits.maxY; vy = -Math.abs(vy) * 0.45; }
     };
 
     const markMoved = () => {
@@ -213,12 +242,20 @@ export default function LensCluster() {
     lens.addEventListener('keydown', onKeyDown);
 
     measure();
+    measureBounds();
     apply();
+    const onResize = () => {
+      measureBounds();
+      clamp();
+      apply();
+    };
+    window.addEventListener('resize', onResize);
     let disposed = false;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (disposed) return;
         measure();
+        measureBounds();
         apply();
       });
     }
@@ -226,6 +263,7 @@ export default function LensCluster() {
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
       lens.removeEventListener('pointerdown', onPointerDown);
       lens.removeEventListener('pointermove', onPointerMove);
       lens.removeEventListener('pointerup', onPointerEnd);
@@ -241,16 +279,16 @@ export default function LensCluster() {
       <svg
         ref={svgRef}
         className="lc"
-        viewBox="0 -40 680 840"
+        viewBox="0 -40 1040 840"
         role="group"
-        aria-label="Habilidades: UX/UI, frontend e graphic. Use a lupa para revelar prototyping, backend e motion."
+        aria-label={`Habilidades: UX/UI, frontend, graphic e motion. Use a lupa para revelar ${HIDDEN.map((w) => w.key).join(', ')}.`}
       >
         <defs>
           <clipPath id="lc-clip">
             <circle r="133" />
           </clipPath>
           <pattern id="lc-px" width="16" height="16" patternUnits="userSpaceOnUse">
-            <path d="M16 0H0V16" fill="none" stroke="#9AA5F5" strokeOpacity=".28" strokeWidth="1" />
+            <path d="M16 0H0V16" fill="none" stroke="#85CED1" strokeOpacity=".28" strokeWidth="1" />
           </pattern>
           <filter id="lc-b2" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2" />
@@ -312,7 +350,7 @@ export default function LensCluster() {
         <VisibleWords />
 
         {/* Dica "arraste a lupa" com seta tracejada apontando para o cabo */}
-        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true">
+        <g className={`lc-hint${moved ? ' is-hidden' : ''}`} aria-hidden="true" transform="translate(340 50)">
           <path d="M478 540C470 517 490 497 500 478" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
           <path d="M490 488L501 471L511 489" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           <text x="440" y="570">arraste a lupa</text>
@@ -345,8 +383,8 @@ export default function LensCluster() {
           <circle r="133" fill="url(#lc-glass)" />
           <g clipPath="url(#lc-clip)" aria-hidden="true">
             <rect x="-140" y="-145" width="280" height="290" fill="url(#lc-px)" />
-            <line x1="-106" y1="-145" x2="-106" y2="145" stroke="#F58AC0" strokeWidth="1" />
-            <line x1="-140" y1="31" x2="140" y2="31" stroke="#F58AC0" strokeWidth="1" />
+            <line x1="-106" y1="-145" x2="-106" y2="145" stroke="#BB2649" strokeWidth="1" />
+            <line x1="-140" y1="31" x2="140" y2="31" stroke="#BB2649" strokeWidth="1" />
 
             {/* As 6 linhas, mesmas coordenadas do cluster, ampliadas em torno do centro da lente */}
             <g ref={contentRef}>
@@ -375,12 +413,12 @@ export default function LensCluster() {
 
             {/* Retângulo de seleção, alças de canto e etiqueta de tamanho (50%) */}
             <g opacity=".5">
-              <rect x="-106" y="-49" width="212" height="80" fill="none" stroke="#9AA5F5" strokeWidth="1.5" strokeDasharray="6 4" />
-              <rect x="-110" y="-53" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="102" y="-53" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="-110" y="27" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="102" y="27" width="8" height="8" fill="#F0E8D5" stroke="#9AA5F5" />
-              <rect x="-40" y="93" width="80" height="16" rx="8" fill="#9AA5F5" />
+              <rect x="-106" y="-49" width="212" height="80" fill="none" stroke="#85CED1" strokeWidth="1.5" strokeDasharray="6 4" />
+              <rect x="-110" y="-53" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="102" y="-53" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="-110" y="27" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="102" y="27" width="8" height="8" fill="#F0EEE9" stroke="#85CED1" />
+              <rect x="-40" y="93" width="80" height="16" rx="8" fill="#85CED1" />
               <text className="lc-tag" x="0" y="105" textAnchor="middle">
                 212 × 80
               </text>

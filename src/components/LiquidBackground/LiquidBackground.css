@@ -1,0 +1,10 @@
+/* Fica fixo atrás de toda a página; o granulado do body::after continua por cima */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}

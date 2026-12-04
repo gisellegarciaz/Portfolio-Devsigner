@@ -1,20 +1,37 @@
 /* Faixa reta (sem inclinação), em loop horizontal */
 .marquee {
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  padding-block: 16px;
+  position: relative;
+  z-index: 1;
+  height: var(--marquee-h); /* mesma altura que o hero desconta */
+  /* Sombra sólida 100% preenchida, sem desfoque, logo acima da faixa */
+  box-shadow: 0 calc(-1 * var(--marquee-shadow)) 0 var(--aqua-splash);
+  margin-top: var(--marquee-shadow); /* reserva o espaço da sombra para ela não cobrir o hero */
   background: var(--accent);
   color: var(--ink);
+  /* mesma fonte do "creative designer / developer": Instrument Serif reta */
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(30px, 3.2vw, 46px);
+  font-size: var(--marquee-font);
   line-height: 1.2;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 40s linear infinite;
+  animation: marquee-scroll 55s linear infinite; /* ~25% mais lento que antes */
+}
+
+.marquee__bold {
+  font-weight: 400;
+  font-style: italic; /* a frase em negrito continua itálica, alternando com a reta */
+  /* A Instrument Serif não tem versão bold: o contorno na cor do texto engrossa as letras
+     sem a deformação do negrito "falso" do navegador */
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
 }
 
 .marquee__half {
