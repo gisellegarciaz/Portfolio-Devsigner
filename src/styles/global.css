@@ -33,7 +33,7 @@
   --pad: clamp(20px, 5.6vw, 80px); /* padding lateral: 80px no desktop */
   /* Altura fixa do marquee: o hero desconta esse valor para a faixa ficar no "chão" da primeira tela */
   --marquee-font: clamp(22px, 2.4vw, 34px);
-  --marquee-h: calc(var(--marquee-font) * 1.2 + 24px);
+  --marquee-h: calc(var(--marquee-font) * 1.2 + 10px);
   --marquee-shadow: 8px; /* sombra sólida em cima da faixa; também descontada do hero */
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

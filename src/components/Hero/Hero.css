@@ -54,7 +54,7 @@
   position: absolute;
   z-index: 0;
   top: 44%;
-  left: 52%;
+  left: 50%;
   width: min(80%, 460px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -96,16 +96,17 @@
   aspect-ratio: 1042 / 772;
   width: 100%;
   max-width: 600px;
+  margin-inline: auto; /* centraliza o lettering na coluna, alinhado com a esfera */
   /* nunca mais alto que o espaço da tela (sobra espaço para a frase "creative ...") */
   max-height: calc(100svh - var(--marquee-h) - var(--marquee-shadow) - 72px - 64px - 110px);
   fill: currentColor;
-  transform-origin: left center;
+  transform-origin: center;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.35s ease;
 }
-/* Hover no nome: cresce 5% e passa de Cloud Dancer para Lavender */
+/* Hover no nome: cresce 5% e passa de Cloud Dancer para Aqua Splash */
 .hero__lettering svg:hover {
   transform: scale(1.05);
-  color: var(--lavender);
+  color: var(--aqua-splash);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__orb {
@@ -119,7 +120,8 @@
 .hero__role {
   position: relative;
   z-index: 1;
-  margin: 12px 0 0 4.5%;
+  margin: 12px 0 0;
+  text-align: center; /* centralizado com o lettering e a esfera */
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(30px, 3.4vw, 46px);

@@ -24,6 +24,14 @@
   animation: marquee-scroll 55s linear infinite; /* ~25% mais lento que antes */
 }
 
+.marquee__bold {
+  font-weight: 400;
+  /* A Instrument Serif não tem versão bold: o contorno na cor do texto engrossa as letras
+     sem a deformação do negrito "falso" do navegador */
+  -webkit-text-stroke: 0.035em currentColor;
+  paint-order: stroke fill;
+}
+
 .marquee__half {
   flex: none;
   white-space: pre;
