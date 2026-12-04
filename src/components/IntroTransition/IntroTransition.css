@@ -1,8 +1,7 @@
-/* Área de rolagem da transição: 1 tela presa + 1,2 tela de rolagem.
-   A transição acaba em 70% dela (84svh); os últimos 36svh são cobertos pela seção seguinte */
+/* Área de rolagem da transição: 1 tela presa + 0,9 tela de rolagem para o traço e o fundo */
 .intro {
   position: relative;
-  height: calc(100svh + 120svh);
+  height: calc(100svh + 90svh);
 }
 
 .intro__sticky {
@@ -61,10 +60,11 @@
   stroke: var(--aqua-splash);
 }
 
-/* A seção seguinte (tela Peach, ver FolderReveal) sobe por cima do fim da transição:
-   o conteúdo aparece logo que fica tudo Peach */
+/* A seção seguinte (tela Peach, ver FolderReveal) sobe por cima da transição, ainda sem fundo:
+   só os stickers aparecem subindo com a rolagem. Ela prende no topo exatamente quando a
+   transição termina, e aí o texto aparece no lugar. */
 .after-intro {
   position: relative;
   z-index: 1;
-  margin-top: -36svh;
+  margin-top: -100svh;
 }

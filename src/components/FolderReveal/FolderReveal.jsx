@@ -35,9 +35,18 @@ export default function FolderReveal({ children }) {
           end: 'bottom bottom',
           scrub: 0.6,
           onUpdate: (self) => setNav(self.progress < 0.45),
+          onToggle: (self) => {
+            // o fundo Peach da tela é ligado quando ela prende no topo (a transição já cobriu
+            // tudo de Peach nesse ponto, então a troca não aparece)
+            if (self.isActive) wrap.classList.add('is-pinned');
+          },
+          onEnter: () => wrap.classList.add('is-pinned'),
           onLeave: () => setNav(false),
           onEnterBack: () => setNav(true),
-          onLeaveBack: () => setNav(true),
+          onLeaveBack: () => {
+            wrap.classList.remove('is-pinned');
+            setNav(true);
+          },
         },
       });
       if (reduce) {

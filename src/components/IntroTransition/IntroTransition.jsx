@@ -17,9 +17,9 @@ const VB_H = 664;
 const MAX_STROKE = 560;
 const MIN_STROKE = 2;
 const RIM = 18; // borda Aqua do traço, como a sombra do marquee
-// a transição termina (tela toda Peach) em 70% da rolagem; nos últimos 30% a seção
-// seguinte já vem subindo por cima (ver .after-intro no CSS)
-const END = 0.7;
+// a transição termina (tela toda Peach) um pouco antes do fim da rolagem; no fim, a tela
+// Peach seguinte prende no topo e o texto aparece (ver .after-intro no CSS)
+const END = 0.95;
 
 // Onda em S de baixo para cima e de cima para baixo, passando da tela (±330) para cobrir tudo
 // quando engrossa. Começa embaixo à esquerda e passa por cima do marquee.
@@ -75,7 +75,8 @@ export default function IntroTransition({ children }) {
       const raw = -wrap.getBoundingClientRect().top / total;
       // depois do fim, a área presa some: senão ela apareceria por trás quando a tela Peach
       // seguinte encolher (FolderReveal)
-      stickyRef.current.style.visibility = raw > 1.001 ? 'hidden' : '';
+      // (opacity, e não visibility: os filhos com visibility própria continuariam aparecendo)
+      stickyRef.current.style.opacity = raw > 1.001 ? '0' : '';
       const p = clamp01(raw);
       if (Math.abs(p - last) < 0.0005) return;
       last = p;

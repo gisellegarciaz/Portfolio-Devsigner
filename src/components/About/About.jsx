@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { contactLinks } from '../../data/contact.js';
 import StickerScene from './StickerScene.jsx';
+import { textReveal } from './textReveal.js';
 import './About.css';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -13,7 +14,7 @@ const linkedin = contactLinks.find((l) => /linkedin/i.test(l.label));
 /*
   "Sobre": texto à esquerda, cena de stickers à direita.
   O texto entra linha por linha (SplitText em linhas, cada uma sobe de dentro de uma máscara
-  com fade) quando a seção chega na tela. As linhas são recalculadas se a largura mudar.
+  com fade), já no lugar, quando a transição do traço termina e a tela Peach prende no topo. As linhas são recalculadas se a largura mudar.
 */
 export default function About() {
   const textRef = useRef(null);
@@ -22,7 +23,10 @@ export default function About() {
     const el = textRef.current;
     if (!el) return undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
+    if (reduce) {
+      textReveal.finish();
+      return undefined;
+    }
 
     let cancelled = false;
     const ctx = gsap.context(() => {}, el);
@@ -31,7 +35,9 @@ export default function About() {
     document.fonts.ready.then(() => {
       if (cancelled) return;
       ctx.add(() => {
-        const trigger = { trigger: el, start: 'top 85%', once: true };
+        // o texto não sobe com a página: começa a aparecer, já no lugar, quando a tela Peach
+        // prende no topo, que é quando a transição do traço termina
+        const trigger = { trigger: el.closest('.folder') || el, start: 'top 3%', once: true };
         SplitText.create('.about__p', {
           type: 'lines',
           mask: 'lines',
@@ -44,6 +50,7 @@ export default function About() {
               ease: 'power3.out',
               stagger: 0.22, // uma linha de cada vez
               scrollTrigger: trigger,
+              onComplete: () => textReveal.finish(),
             }),
         });
         gsap.from('.about__cta', { y: 16, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 2.4, scrollTrigger: trigger });

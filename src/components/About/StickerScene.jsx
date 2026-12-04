@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { textReveal } from './textReveal.js';
 import g1 from '../../assets/stickers/g1.webp';
 import g2 from '../../assets/stickers/g2.webp';
 import g3 from '../../assets/stickers/g3.webp';
@@ -30,8 +30,8 @@ import ty from '../../assets/stickers/ty.webp';
   6. piscadinha, e os ícones dos programas formam um anel girando em volta;
   7. depois que todos os ícones entram, volta para a cara normal. Passando o mouse na figura,
      ela pisca, cresce um pouco e inclina; nos ícones, o mesmo zoom leve com inclinação.
-  O passo 1 começa quando a cena entra na tela; do 2 em diante, só quando o texto ao lado
-  chegou inteiro na tela. Clicar na cena repete a animação.
+  O passo 1 começa quando a cena entra na tela (ela sobe junto com a rolagem); do 2 em
+  diante, só depois que o texto ao lado terminou de aparecer. Clicar na cena repete a animação.
   Com movimento reduzido, mostra direto o estado final, parado.
 */
 
@@ -148,7 +148,7 @@ export default function StickerScene() {
         // 1. foto, e logo abaixo, com um pequeno atraso, o MacBook (vem de baixo)
         .fromTo(q('.st-girl'), { scale: 0.4, autoAlpha: 0, rotation: -8, yPercent: 0, overwrite: 'auto' }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.7 })
         .fromTo(q('.st-mac'), { scale: 0.6, autoAlpha: 0, yPercent: 60 }, { scale: 1, autoAlpha: 1, yPercent: 0, duration: 0.6 }, '-=0.35')
-        // espera aqui até o texto inteiro estar na tela (ver textTrigger abaixo)
+        // espera aqui até o texto terminar de aparecer (ver textReveal abaixo)
         .addLabel('lamp', '+=0.15')
         .call(() => {
           if (!textSeen) tl.pause();
@@ -195,19 +195,11 @@ export default function StickerScene() {
         },
       });
 
-      // da lâmpada em diante, só quando o texto chegou inteiro na tela (a base dele passa
-      // da base da tela): cerca de meia tela de rolagem depois que a seção aparece
-      // (o fim do texto é o último parágrafo; o botão do LinkedIn entra depois)
-      const text = [...(stage.closest('.about')?.querySelectorAll('.about__p') || [])].pop();
-      const textTrigger = ScrollTrigger.create({
-        trigger: text || stage,
-        start: 'bottom bottom',
-        once: true,
-        onEnter: () => {
-          textSeen = true;
-          // se a foto e o MacBook já entraram e a animação está parada esperando, segue
-          if (tl.paused() && tl.time() >= tl.labels.lamp) tl.play();
-        },
+      // da lâmpada em diante, só depois que o texto terminou de aparecer
+      const stopWaiting = textReveal.onDone(() => {
+        textSeen = true;
+        // se a foto e o MacBook já entraram e a animação está parada esperando, segue
+        if (tl.paused() && tl.time() >= tl.labels.lamp) tl.play();
       });
 
       const replay = () => {
@@ -220,7 +212,7 @@ export default function StickerScene() {
         stage.removeEventListener('click', replay);
         removeHover();
         st.kill();
-        textTrigger.kill();
+        stopWaiting();
       };
     }, stage);
     return () => ctx.revert();

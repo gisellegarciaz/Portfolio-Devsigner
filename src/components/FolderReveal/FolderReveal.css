@@ -13,7 +13,10 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--peach-fuzz);
+  background: transparent; /* enquanto sobe por cima da transição, o Peach vem dela */
   transform-origin: 50% 50%;
   will-change: transform;
+}
+.folder.is-pinned .folder__panel {
+  background: var(--peach-fuzz);
 }
