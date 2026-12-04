@@ -1,3 +1,4 @@
+import LiquidBackground from './components/LiquidBackground/LiquidBackground.jsx';
 import Nav from './components/Nav/Nav.jsx';
 import Hero from './components/Hero/Hero.jsx';
 import Marquee from './components/Marquee/Marquee.jsx';
@@ -12,6 +13,7 @@ export default function App() {
       <a className="skip-link" href="#experiencia">
         pular para o conteúdo
       </a>
+      <LiquidBackground />
       <Nav />
       <main>
         <Hero />
