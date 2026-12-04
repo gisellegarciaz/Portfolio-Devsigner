@@ -11,10 +11,11 @@
   margin-top: var(--marquee-shadow); /* reserva o espaço da sombra para ela não cobrir o hero */
   background: var(--accent);
   color: var(--ink);
+  /* mesma fonte do "creative designer / developer": Instrument Serif reta */
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: var(--marquee-font);
   line-height: 1.2;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
@@ -26,6 +27,7 @@
 
 .marquee__bold {
   font-weight: 400;
+  font-style: italic; /* a frase em negrito continua itálica, alternando com a reta */
   /* A Instrument Serif não tem versão bold: o contorno na cor do texto engrossa as letras
      sem a deformação do negrito "falso" do navegador */
   -webkit-text-stroke: 0.035em currentColor;
