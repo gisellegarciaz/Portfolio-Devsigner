@@ -3,6 +3,7 @@ import letteringRaw from '../../assets/giselle-lettering.svg?raw';
 import { prepareLettering } from '../../lib/lettering.js';
 import LensCluster from '../LensCluster/LensCluster.jsx';
 import RoleTypewriter from '../RoleTypewriter/RoleTypewriter.jsx';
+import GlassOrb from './GlassOrb.jsx';
 import './Hero.css';
 
 // Palavras que se alternam depois de "creative". Edite aqui.
@@ -15,8 +16,8 @@ export default function Hero() {
     <section id="inicio" className="hero">
       <div className="container hero__container">
         <div className="hero__left">
-          {/* Esfera de vidro atrás do nome: distorce o fundo animado e flutua devagar */}
-          <span className="hero__orb" aria-hidden="true" />
+          {/* Esfera de vidro atrás do nome: distorce o fundo, flutua e abre um "buraco" com o mouse */}
+          <GlassOrb />
           <h1 className="hero__title">
             <span className="hero__lettering" dangerouslySetInnerHTML={{ __html: lettering }} />
           </h1>

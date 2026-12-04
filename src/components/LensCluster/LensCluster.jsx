@@ -15,19 +15,24 @@ import './LensCluster.css';
 const MAG = 1.15;
 const START = { x: 620, y: 256 }; // posição inicial: revela "prototyping"
 // Limites iniciais da lupa (unidades do SVG). Depois são recalculados a partir do hero,
-// para a lupa poder ir até a borda direita da tela e até o topo/fundo do hero.
+// para a lupa poder ir até a borda direita da tela e até o topo/fundo do hero (e passar um pouco).
 const LIMITS = { minX: 60, maxX: 960, minY: 90, maxY: 740 };
 const RING = 167; // raio externo do aro da lupa
 
 // Palavras escondidas (x, baseline) e o trecho de código que a lupa mostra perto de cada uma.
 const HIDDEN = [
-  { key: 'key visuals', x: 560, y: 110, size: 76, code: '// art direction', guess: { x: 735, y: 88 } },
+  { key: 'branding', x: 20, y: -5, size: 70, code: '--brand-color', guess: { x: 140, y: -25 } },
+  { key: 'figma', x: 820, y: 20, size: 76, code: 'auto layout: hug', guess: { x: 905, y: -2 } },
+  { key: 'key visuals', x: 480, y: 110, size: 76, code: '// art direction', guess: { x: 655, y: 88 } },
+  { key: 'react', x: 880, y: 220, size: 76, code: 'useState()', guess: { x: 965, y: 198 } },
   { key: 'research', x: 30, y: 280, size: 76, code: 'const insights = []', guess: { x: 145, y: 258 } },
   { key: 'prototyping', x: 470, y: 280, size: 76, code: '<span class="ui">', guess: { x: 630, y: 258 } },
   { key: 'backend', x: 30, y: 490, size: 76, code: 'GET /api/tasks', guess: { x: 145, y: 468 } },
   { key: 'salesforce', x: 610, y: 490, size: 76, code: 'SOQL: SELECT Id FROM Lead', guess: { x: 775, y: 468 } },
   { key: 'accessibility', x: 670, y: 600, size: 76, code: 'aria-live="polite"', guess: { x: 835, y: 578 } },
   { key: 'design systems', x: 20, y: 770, size: 76, code: 'tokens.color.accent', guess: { x: 235, y: 748 } },
+  { key: 'user testing', x: 20, y: 860, size: 70, code: 'n = 5 users', guess: { x: 175, y: 840 } },
+  { key: 'adobe suite', x: 640, y: 860, size: 70, code: 'ps · ai · ae · id', guess: { x: 800, y: 840 } },
 ];
 
 function VisibleWords() {
@@ -86,9 +91,11 @@ export default function LensCluster() {
       const hero = svg.closest('section');
       if (!m || !hero || !m.a) return;
       const r = hero.getBoundingClientRect();
-      limits.maxX = Math.max(LIMITS.maxX, (r.right - m.e) / m.a - RING);
-      limits.minY = Math.min(LIMITS.minY, (r.top - m.f) / m.d + RING);
-      limits.maxY = Math.max(LIMITS.maxY, (r.bottom - m.f) / m.d - RING);
+      // a lupa pode passar até metade do aro para fora: parece deslizar para fora da tela
+      const reach = RING * 0.5;
+      limits.maxX = Math.max(LIMITS.maxX, (r.right - m.e) / m.a - reach);
+      limits.minY = Math.min(LIMITS.minY, (r.top - m.f) / m.d + reach);
+      limits.maxY = Math.max(LIMITS.maxY, (r.bottom - m.f) / m.d - reach);
     };
 
     // Centro de cada palavra escondida, medido de verdade quando as fontes carregam

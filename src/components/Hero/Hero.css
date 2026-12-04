@@ -49,17 +49,31 @@
   color: var(--cream);
 }
 
-/* Esfera de vidro atrás do nome */
+/* Esfera de vidro atrás do nome.
+   .hero__orb posiciona, flutua e leva a sombra; .hero__orb-glass é o vidro em si, que recebe
+   o "buraco" (máscara) e a borda iridescente quando o mouse passa (ver GlassOrb.jsx). */
 .hero__orb {
+  --hx: 50%;
+  --hy: 50%;
+  --hr: 0px;
+  --ox: 0px;
+  --oy: 0px;
   position: absolute;
   z-index: 0;
-  top: 44%;
-  left: 50%;
+  top: calc(44% + var(--oy));
+  left: calc(50% + var(--ox));
   width: min(80%, 460px);
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% -50%;
   pointer-events: none;
+  box-shadow: 0 50px 90px rgba(12, 8, 28, 0.45);
+  animation: hero-orb-float 14s ease-in-out infinite;
+}
+.hero__orb-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   border: 1px solid rgba(240, 238, 233, 0.22);
   background:
     /* reflexo forte no alto à esquerda */
@@ -73,13 +87,31 @@
   box-shadow:
     inset 0 2px 1px rgba(255, 255, 255, 0.35),
     inset 18px 24px 50px rgba(175, 164, 206, 0.25),
-    inset -30px -40px 70px rgba(12, 8, 28, 0.55),
-    0 50px 90px rgba(12, 8, 28, 0.45);
+    inset -30px -40px 70px rgba(12, 8, 28, 0.55);
   -webkit-backdrop-filter: blur(4px) saturate(160%);
   backdrop-filter: blur(4px) saturate(160%);
-  animation: hero-orb-float 14s ease-in-out infinite;
+  /* o "buraco": transparente no centro, borda suave, como a água se afastando do óleo */
+  -webkit-mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent calc(var(--hr) * 0.55), #000 calc(var(--hr) * 0.9));
+  mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent calc(var(--hr) * 0.55), #000 calc(var(--hr) * 0.9));
 }
-:root[data-glass='distort'] .hero__orb {
+/* Borda iridescente do buraco (Aqua, Lavender, Peach e um fio de Magenta) */
+.hero__orb-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--hx) var(--hy),
+    transparent calc(var(--hr) * 0.58),
+    rgba(133, 206, 209, 0.75) calc(var(--hr) * 0.68),
+    rgba(175, 164, 206, 0.6) calc(var(--hr) * 0.78),
+    rgba(255, 190, 152, 0.55) calc(var(--hr) * 0.88),
+    rgba(187, 38, 73, 0.3) calc(var(--hr) * 0.97),
+    transparent calc(var(--hr) * 1.15)
+  );
+  mix-blend-mode: screen;
+}
+:root[data-glass='distort'] .hero__orb-glass {
   backdrop-filter: url(#glass-distort) blur(3px) saturate(160%);
 }
 @keyframes hero-orb-float {
@@ -103,10 +135,10 @@
   transform-origin: center;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.35s ease;
 }
-/* Hover no nome: cresce 5% e passa de Cloud Dancer para Aqua Splash */
+/* Hover no nome: cresce 5% e passa de Cloud Dancer para um roxo bem escuro */
 .hero__lettering svg:hover {
   transform: scale(1.05);
-  color: var(--aqua-splash);
+  color: var(--dark-violet);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__orb {
